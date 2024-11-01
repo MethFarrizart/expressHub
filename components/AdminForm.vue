@@ -208,30 +208,6 @@
                 </template> -->
               </b-table>
 
-              <!-- calculate footer -->
-              <b-table-simple borderless>
-                <b-tbody>
-                  <b-tr>
-                    <b-td v-for="(obj, item) in props.tableHeader" :key="item">
-                      <template v-if="obj.setFooterCalculation == true">
-                        <div>
-                          {{
-                            calculateFooter(
-                              tableData
-                                .reduce(
-                                  (accum, item) => accum + parseFloat(item[obj.key]),
-                                  0
-                                )
-                                .toFixed(2)
-                            )
-                          }}
-                        </div>
-                      </template>
-                    </b-td>
-                  </b-tr>
-                </b-tbody>
-              </b-table-simple>
-
               <!-- pagination -->
               <div class="row" style="margin-top: -25px">
                 <b-col cols="2">
@@ -395,20 +371,6 @@ watch(
       if (indexActionHeader > -1) {
         props.tableHeader.splice(indexActionHeader, 1);
       }
-    }
-  },
-  { immediate: true, deep: true }
-);
-
-watch(
-  () => props.setFooterCalculation,
-  (val) => {
-    if (val) {
-      props.tableHeader.findIndex((obj) => {
-        props.tableData.findIndex((item) => {
-          obj.key == item.key;
-        });
-      });
     }
   },
   { immediate: true, deep: true }
