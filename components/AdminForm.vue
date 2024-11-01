@@ -113,7 +113,7 @@
                     "
                     menu-class="scrollingDropDown"
                   >
-                    <b-dropdown-item @click="emit('resetFilterSort')">
+                    <b-dropdown-item @click="resetFilterSort">
                       <div class="p-1">
                         {{ $t("reset") }}
                       </div>
@@ -189,7 +189,7 @@
                 class="mt-3 custom-table"
                 hover
                 no-border-collapse
-                :head-variant="green"
+                :head-variant="props.green"
                 responsive
                 no-local-sorting
                 :fields="props.tableHeader"
@@ -253,7 +253,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, defineProps, defineEmits } from "vue";
+import { ref, computed, watch, defineProps, defineEmits } from "vue";
 
 const props = defineProps({
   pagination: {
@@ -338,22 +338,14 @@ const props = defineProps({
 
 const pageOptions = ref([10, 20, 30, 40, 50, 100]);
 const sortByLabel = ref(null);
-const sortByType = ref(null);
 
-// created(() => {
-//   sortByLabel = props.sortBy ? JSON.stringify($t(props.sortBy)) : "";
-// });
+onMounted(() => {
+  sortByLabel.value = props.sortBy ? JSON.stringify($t(props.sortBy)) : "";
+});
 
 const sortByOptions = computed(() => {
   return props.tableHeader.filter((arr) => arr.sortable == true);
 });
-
-watch(
-  () => props.sortBy,
-  (newVal) => {
-    sortByLabel.value = newVal ? JSON.stringify($t(newVal)) : "";
-  }
-);
 
 watch(
   () => props.setButtonAction,
@@ -390,21 +382,21 @@ const emit = defineEmits([
 ]);
 
 const clickSortByOption = (key, label) => {
-  sortByLabel = label;
+  sortByLabel.value = label;
   emit("update:sortBy", key);
   emit("sortChange");
 };
 
 const clickChangeSortType = (type) => {
-  this.$emit("update:sortType", type);
-  this.$emit("sortChange");
+  emit("update:sortType", type);
+  emit("sortChange");
 };
 
 const resetFilterSort = () => {
-  this.sortByLabel = "";
-  this.$emit("update:sortBy", null);
-  this.$emit("update:sortType", "desc");
-  this.$emit("sortChange");
+  sortByLabel.value = "";
+  emit("update:sortBy", null);
+  emit("update:sortType", "desc");
+  emit("sortChange");
 };
 </script>
 
