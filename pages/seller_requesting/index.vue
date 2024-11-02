@@ -147,5 +147,7 @@ const searchFilter = (query) => {
   }
 };
 
-const resetAll = () => {};
+const resetAll = () => {
+  get();
+};
 </script>

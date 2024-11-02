@@ -254,6 +254,7 @@
 
 <script setup>
 import { ref, computed, watch, defineProps, defineEmits } from "vue";
+const { t } = useI18n();
 
 const props = defineProps({
   pagination: {
@@ -352,7 +353,7 @@ watch(
   (val) => {
     if (val) {
       props.tableHeader.unshift({
-        label: "Action",
+        label: t("action"),
         key: "action",
         sortable: false,
       });
