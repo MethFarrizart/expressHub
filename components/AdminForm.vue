@@ -63,7 +63,7 @@
 
               <div align="right">
                 <b-button
-                  v-if="props.selFilterButton"
+                  v-if="props.setFilterButton"
                   class="main-btn d-flex justify-content-end"
                   @click="emit('getDataByFilter')"
                 >
@@ -194,7 +194,6 @@
                 no-local-sorting
                 :fields="props.tableHeader"
                 :items="props.tableData"
-                selectable
                 select-mode="single"
                 selected-variant="active"
                 tbody-tr-class="padding-item"
@@ -203,13 +202,16 @@
                 show-empty
               >
                 <!-- loop slot in template from header -->
-                <!-- <template v-for="slot in Object.keys($scopedSlots)" v-slot:[slot]="row">
-                  <slot :name="slot" v-bind="row" />
-                </template> -->
+                <template
+                  v-for="slot in props.tableHeader"
+                  v-slot:[`cell.${slot.key}`]="{ row }"
+                >
+                  <slot :name="`cell.${slot.key}`" :row="row" />
+                </template>
               </b-table>
 
               <!-- pagination -->
-              <div class="row" style="margin-top: -25px">
+              <div class="row">
                 <b-col cols="2">
                   {{ props.pagination.from }} -
                   {{ props.pagination.to }}
@@ -264,7 +266,7 @@ const props = defineProps({
 
   green: {
     type: String,
-    default: "#006838",
+    default: "#00826c",
   },
 
   iconName: {
@@ -331,7 +333,7 @@ const props = defineProps({
     default: false,
   },
 
-  selFilterButton: {
+  setFilterButton: {
     type: Boolean,
     default: false,
   },

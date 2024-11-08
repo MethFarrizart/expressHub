@@ -15,12 +15,15 @@
     :setSearchBox="true"
     @filterSearch="searchFilter"
     :filter="filter"
-    :selFilterButton="true"
+    :setFilterButton="true"
     :pagination="pagination"
     @showRowsByPage="showRowsByPage"
     @clickPagination="get()"
     @getDataByFilter="get()"
   >
+    <template v-slot:cell.seller_name="{ row }">
+      <div class="text-danger">{{ row.item.value.seller_name }}</div>
+    </template>
   </admin-form>
 </template>
 
@@ -130,7 +133,38 @@ onMounted(() => {
   get();
 });
 
-const get = () => {};
+const get = () => {
+  items.value = [
+    // Mock data for demonstration purposes
+    {
+      image: "/images/user.jpg",
+      seller_name: "John Doe",
+      store_name: "John's Store",
+      gender: "Male",
+      dob: "1990-01-01",
+      phone_number: "0123456789",
+      status_id: 1,
+      approved_by: "Admin",
+      updated_by: "John Doe",
+      active: "Active",
+      created_at: "2022-01-01 10:00:00",
+    },
+    {
+      image: "/images/user.jpg",
+      seller_name: "John Doe",
+      store_name: "John's Store",
+      gender: "Male",
+      dob: "1990-01-01",
+      phone_number: "0123456789",
+      status_id: 1,
+      approved_by: "Admin",
+      updated_by: "John Doe",
+      active: "Active",
+      created_at: "2022-01-01 10:00:00",
+    },
+    // Add more mock data here...
+  ];
+};
 
 const showRowsByPage = (pages) => {
   pagination.value.per_page = pages;

@@ -63,7 +63,7 @@ export default defineNuxtConfig({
       },
     ],
     defaultLocale: "kh",
-    langDir: "./lang",
+    langDir: "i18n/lang/",
     vueI18n: "./i18n.config.ts",
     detectBrowserLanguage: {
       useCookie: true,
