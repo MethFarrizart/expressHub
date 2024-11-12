@@ -202,12 +202,12 @@
                 show-empty
               >
                 <!-- loop slot in template from header -->
-                <template
+                <!-- <template
                   v-for="slot in props.tableHeader"
                   v-slot:[`cell.${slot.key}`]="{ row }"
                 >
                   <slot :name="`cell.${slot.key}`" :row="row" />
-                </template>
+                </template> -->
               </b-table>
 
               <!-- pagination -->

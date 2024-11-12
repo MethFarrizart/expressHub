@@ -21,8 +21,8 @@
     @clickPagination="get()"
     @getDataByFilter="get()"
   >
-    <template v-slot:cell.seller_name="{ row }">
-      <div class="text-danger">{{ row.item.value.seller_name }}</div>
+    <template #cell(gender)="data">
+      <span style="font-weight: bold">{{ data.value }}</span>
     </template>
   </admin-form>
 </template>
@@ -160,7 +160,7 @@ const get = () => {
       approved_by: "Admin",
       updated_by: "John Doe",
       active: "Active",
-      created_at: "2022-01-01 10:00:00",
+      created_at: "2022-01-01 12:00:00",
     },
     // Add more mock data here...
   ];

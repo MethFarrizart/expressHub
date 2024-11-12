@@ -63,8 +63,8 @@ export default defineNuxtConfig({
       },
     ],
     defaultLocale: "kh",
-    langDir: "i18n/lang/",
-    vueI18n: "./i18n.config.ts",
+    langDir: "lang/",
+    // vueI18n: "./i18n.config.ts",
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: "i18n_redirected",
@@ -86,7 +86,7 @@ export default defineNuxtConfig({
     "~/plugins/sweetalert.ts",
     "~/plugins/bootstrapVue.ts",
     "~/plugins/formWizard.ts",
-    // "~/plugins/globalComponents.ts",
+    "~/plugins/inertia.client.ts",
   ],
 
   pinia: {
