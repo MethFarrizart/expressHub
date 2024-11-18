@@ -8,7 +8,18 @@ export default defineNuxtConfig({
   components: {
     dirs: ["~/components"],
   },
-  css: ["@/assets/css/main.scss", "bootstrap-icons/font/bootstrap-icons.css"],
+  css: [
+    // "@/assets/css/main.scss",
+    "bootstrap-icons/font/bootstrap-icons.css",
+    "@/assets/css/tailwind.css",
+  ],
+
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
+  },
 
   app: {
     head: {
@@ -31,17 +42,17 @@ export default defineNuxtConfig({
           rel: "stylesheet",
           href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
         },
-        {
-          rel: "stylesheet",
-          href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css",
-        },
-        {
-          href: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css",
-          rel: "stylesheet",
-          integrity:
-            "sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ",
-          crossorigin: "anonymous",
-        },
+        // {
+        //   rel: "stylesheet",
+        //   href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css",
+        // },
+        // {
+        //   href: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css",
+        //   rel: "stylesheet",
+        //   integrity:
+        //     "sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ",
+        //   crossorigin: "anonymous",
+        // },
       ],
     },
   },
@@ -84,7 +95,7 @@ export default defineNuxtConfig({
 
   plugins: [
     "~/plugins/sweetalert.ts",
-    "~/plugins/bootstrapVue.ts",
+    // "~/plugins/bootstrapVue.ts",
     "~/plugins/formWizard.ts",
     "~/plugins/inertia.client.ts",
   ],
@@ -94,6 +105,6 @@ export default defineNuxtConfig({
   },
 
   build: {
-    transpile: ["bootstrap-vue-3"],
+    transpile: ["bootstrap-vue-3", "tailwindcss"],
   },
 });
