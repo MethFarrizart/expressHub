@@ -5,14 +5,14 @@
       class="d-flex flex-column sidebar showSidebar overflow-y-scroll overflow-x-hidden"
     >
       <div class="container">
-        <div align="center" class="d-flex flex-column">
+        <!-- <div align="center" class="d-flex flex-column">
           <div class="mt-2">
             <img class="w-75 h-75" src="/static/sidebarLogo.jpg"></img>
           </div>
-        </div>
+        </div> -->
 
         <div class="d-flex mt-2 flex-column gap-3 link">
-          <div v-for="(path, index) in links" :key="index">
+          <!-- <div v-for="(path, index) in links" :key="index">
             <nuxt-link :to="path.to">
               <div class="d-flex ps-4 pb-2 gap-4">
                 <div class="mt-3 text-white">
@@ -23,10 +23,10 @@
                 </div>
               </div>
             </nuxt-link>
-          </div>
+          </div> -->
 
           <!-- product management -->
-          <div @click="toggleIcon1" style="border: 0" data-bs-toggle="collapse" href="#collapse-product" role="button" aria-expanded="false" aria-controls="collapse-product">
+          <!-- <div @click="toggleIcon1" style="border: 0" data-bs-toggle="collapse" href="#collapse-product" role="button" aria-expanded="false" aria-controls="collapse-product">
             <div class="d-flex ps-4 pb-2 gap-4" style="cursor: pointer">
               <div class="mt-3 text-white">
                 <i class="bi bi-stack" :style="{ fontSize: '1.5em' }"></i>
@@ -60,10 +60,10 @@
                 </nuxt-link>
               </div>
             </div>
-          </div>
+          </div> -->
 
           <!-- setting -->
-          <div @click="toggleIcon2" style="border: 0" data-bs-toggle="collapse" href="#collapse-setting" role="button" aria-expanded="false" aria-controls="collapse-setting">
+          <!-- <div @click="toggleIcon2" style="border: 0" data-bs-toggle="collapse" href="#collapse-setting" role="button" aria-expanded="false" aria-controls="collapse-setting">
             <div class="d-flex ps-4 pb-2 gap-4" style="cursor: pointer">
               <div class="mt-3 text-white">
                 <i class="bi bi-gear-fill" :style="{ fontSize: '1.5em' }" animation="spin"></i>
@@ -82,9 +82,9 @@
                 ></i>
               </div>
             </div>
-          </div>
+          </div> -->
 
-          <div class="collapse" id="collapse-setting">
+          <!-- <div class="collapse" id="collapse-setting">
             <div class="d-flex flex-column gap-2 ps-5 pb-2" style="cursor: pointer">
               <div v-for="(path, index) in sub_links" :key="index">
                 <nuxt-link :to="path.to">
@@ -99,7 +99,7 @@
                 </nuxt-link>
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
@@ -132,55 +132,53 @@ const product_sub_links = reactive([
     icon: "box",
   },
   {
-      to: "/product_management/product_by_seller",
-      name: "product_by_seller",
-      icon: "shop",
+    to: "/product_management/product_by_seller",
+    name: "product_by_seller",
+    icon: "shop",
   },
   {
-      to: "/product_management/category",
-      name: "category",
-      icon: "pie-chart",
+    to: "/product_management/category",
+    name: "category",
+    icon: "pie-chart",
   },
   {
-      to: "/product_management/unit_type",
-      name: "unit_type",
-      icon: "x-diamond",
-  }
-])
+    to: "/product_management/unit_type",
+    name: "unit_type",
+    icon: "x-diamond",
+  },
+]);
 
 const sub_links = reactive([
-    {
-        to: "/setting/register",
-        name: "register",
-        icon: "clipboard-check",
-    },
-    {
-        to: "/setting/role",
-        name: "role",
-        icon: "dice-5",
-    },
-    {
-        to: "/setting/admin_list",
-        name: "admin_list",
-        icon: "person-lines-fill",
-    },
+  {
+    to: "/setting/register",
+    name: "register",
+    icon: "clipboard-check",
+  },
+  {
+    to: "/setting/role",
+    name: "role",
+    icon: "dice-5",
+  },
+  {
+    to: "/setting/admin_list",
+    name: "admin_list",
+    icon: "person-lines-fill",
+  },
 
-    {
-        to: "/setting/admin_deleted",
-        name: "admin_deleted",
-        icon: "person-x-fill",
-    },
-
-])
+  {
+    to: "/setting/admin_deleted",
+    name: "admin_deleted",
+    icon: "person-x-fill",
+  },
+]);
 
 const toggleIcon1 = () => {
-  isCollapsed1.value =!isCollapsed1.value;
+  isCollapsed1.value = !isCollapsed1.value;
 };
 
 const toggleIcon2 = () => {
-  isCollapsed2.value =!isCollapsed2.value;
+  isCollapsed2.value = !isCollapsed2.value;
 };
-
 </script>
 
 <style>
