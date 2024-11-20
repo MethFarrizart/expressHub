@@ -36,6 +36,7 @@ export default {
       // apply whole page use with Hanuman font
       fontFamily: {
         custom: ["Hanuman", "sans-serif", "Roboto"], // Add your custom font family
+        size: "17px"
       },
 
       /* apply for only width, height, margin and padding.  
@@ -99,9 +100,25 @@ export default {
           },
         },
 
+        ".header": {
+          position: "fixed !important",
+          top: 0,
+          backgroundColor: theme("colors.background"),
+          zIndex: 3,
+          marginLeft: "340px",
+          width: "100%",
+        },
+
         ".active": {
           transform: "translate(0, 10px)",
         },
+
+        ".langBtn": {
+          borderRadius: "40px",
+          border: "1px solid grey",
+          textDecoration: "none !important",
+          cursor: "pointer",
+        }
       });
     }),
   ],

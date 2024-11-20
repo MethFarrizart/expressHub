@@ -58,6 +58,7 @@ export default defineNuxtConfig({
   },
 
   modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/i18n"],
+
   image: {},
 
   i18n: {

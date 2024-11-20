@@ -1,5 +1,33 @@
 <template>
-  <!-- <div>
+    <div class="header border shadow flex flex-row justify-between p-3">
+        <div class="flex flex-row align-middle">
+            <div
+                @click="toggleSideBar"
+                class="text-primary_color cursor-pointer font-size-[1.5rem]"
+            >
+                click
+            </div>
+
+            <div class="pl-2">
+                <a
+                    class="langBtn p-1 cursor-pointer"
+                    v-for="locale in availableLocales"
+                    :key="locale.code"
+                    :to="switchLocalePath(locale.code)"
+                    @click.prevent.stop="$i18n.setLocale(locale.code)"
+                    role="button"
+                >
+                    fagr
+                    <img
+                  :src="`/static/${locale.code}.png`"
+                  class="w-[25px] h-[25px] object-cover"
+                ></img>
+                {{ locale.name }}
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- <div>
  
     <div class="header border shadow d-flex justify-content-between p-3">
      
@@ -81,29 +109,29 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from "vue";
+    import { ref, reactive, computed } from "vue";
 
-const khmer = ref("khmer");
-const english = ref("english");
-const modalType = ref(0);
+    const khmer = ref("khmer");
+    const english = ref("english");
+    const modalType = ref(0);
 
-const availableLocales = computed(() => {
-  get: () => {
-    return this.$i18n.locales.filter((i) => i.code !== this.$i18n.locale);
-  };
-});
+    const availableLocales = computed(() => {
+        get: () => {
+            return this.$i18n.locales.filter((i) => i.code !== this.$i18n.locale);
+        };
+    });
 
-const emit = defineEmits(["toggleSideBar"]);
+    const emit = defineEmits(["toggleSideBar"]);
 
-const logout = () => {};
+    const logout = () => {};
 
-const editProfile = () => {};
+    const editProfile = () => {};
 
-const toggleSideBar = () => {
-  emit("toggleSideBar");
-};
+    const toggleSideBar = () => {
+        emit("toggleSideBar");
+    };
 </script>
 
 <script>
-export default {};
+    export default {};
 </script>
