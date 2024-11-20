@@ -1,6 +1,7 @@
 <template>
   <div v-show="isVisible">
     <i class="bi bi-alarm"></i>
+
     <div
       class="d-flex flex-column sidebar showSidebar overflow-y-scroll overflow-x-hidden"
     >

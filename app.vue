@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout>
-    <!-- <NuxtPage /> -->
+    <!-- <NuxtPage />  -->
   </NuxtLayout>
 
   <!-- <div class="font-bold text-9xl mt-10">fagg</div>
@@ -40,6 +40,12 @@
   >
     Apply gradient from direction you want
   </div> -->
+
+  <!-- <div class="size-16 bg-blue-600 hover:bg-red-600">size-16</div>
+  <div class="size-20 bg-blue-600">size-20</div>
+  <div class="size-24 bg-blue-600">size-24</div>
+  <div class="size-32 bg-blue-600">size-32</div>
+  <div class="size-40 bg-blue-600">size-40</div> -->
 </template>
 
 <script setup></script>

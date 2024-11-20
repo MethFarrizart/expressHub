@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 
+import { colors } from "consola/utils";
+
 const plugin = require("tailwindcss/plugin");
 
 export default {
@@ -17,8 +19,18 @@ export default {
         => bg-*, text-*, border-*
       */
       colors: {
-        primary: "#00826c",
-        secondary: "#F59E0B",
+        primary_color: "#00826c",
+        secondary_color: "#006838",
+        grey: "#959da3",
+        red: "#fd5a0d",
+        teritary: "#55833d",
+        grenn_light: "#8cc342",
+        background_grey: "#f1f1f1",
+        hover_background: "#0d6252",
+        bootstrap_primary_color: "#007bff",
+        black: "black",
+        text_color: "white",
+        background: "white",
       },
 
       // apply whole page use with Hanuman font
@@ -64,5 +76,33 @@ export default {
       },
     },
   },
-  plugins: [plugin(function ({ addComponents }) {})],
+  plugins: [
+    plugin(function ({ addComponents, theme }) {
+      addComponents({
+        ".main-content": {
+          position: "relative",
+          width: "calc(100% - 340px)",
+          left: "340px",
+        },
+
+        ".sidebar": {
+          backgroundColor: theme("colors.primary_color"),
+          width: "340px",
+          position: "fixed",
+          left: 0,
+          top: 0,
+          height: "100%",
+          transition: "all 0.3s ease",
+          "&.active ~ .main-content": {
+            left: 0,
+            width: "calc(100% - 0px)",
+          },
+        },
+
+        ".active": {
+          transform: "translate(0, 10px)",
+        },
+      });
+    }),
+  ],
 };

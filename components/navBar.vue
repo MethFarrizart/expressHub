@@ -1,17 +1,8 @@
 <template>
-  <div>
-    <!-- modal user -->
-    <!-- <div>
-            <modal-user
-                ref="refModalUser"
-                @closeModal="closeModal"
-                :modalType="modalType"
-            >
-            </modal-user>
-        </div> -->
-
+  <!-- <div>
+ 
     <div class="header border shadow d-flex justify-content-between p-3">
-      <!-- language -->
+     
       <div class="d-flex align-items-center">
         <div class="d-flex justify-content-center align-items-center">
           <div class="d-flex align-items-center">
@@ -24,7 +15,7 @@
             </div>
           </div>
           <div class="pl-2">
-            <!-- Button change language -->
+            
             <div class="d-flex align-items-center">
               <a
                 class="langBtn p-1"
@@ -46,7 +37,7 @@
         </div>
       </div>
 
-      <!-- image -->
+       
       <div class="d-flex gap-2 image-margin">
         <b-img
           class="admin-profile-image object-fit-cover"
@@ -56,11 +47,7 @@
         <div class="d-flex flex-column align-items-start">
           <div>
             <span style="color: #00826c; font-size: 13px; padding-left: 9px">
-              <!-- {{
-                                auth.role_name.replace(/^\w/, (c) =>
-                                    c.toUpperCase()
-                                )
-                            }} -->
+              fefgreg
             </span>
           </div>
 
@@ -90,14 +77,14 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 </template>
 
 <script setup>
 import { ref, reactive, computed } from "vue";
 
-const khmer = ref('khmer');
-const english = ref('english');
+const khmer = ref("khmer");
+const english = ref("english");
 const modalType = ref(0);
 
 const availableLocales = computed(() => {
@@ -106,16 +93,15 @@ const availableLocales = computed(() => {
   };
 });
 
-const emit = defineEmits(['toggleSideBar'])
-
+const emit = defineEmits(["toggleSideBar"]);
 
 const logout = () => {};
 
 const editProfile = () => {};
 
 const toggleSideBar = () => {
-  emit('toggleSideBar');
-}
+  emit("toggleSideBar");
+};
 </script>
 
 <script>
