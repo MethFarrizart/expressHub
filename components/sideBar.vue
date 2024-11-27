@@ -1,32 +1,45 @@
 <template>
   <div v-show="isVisible">
-    <i class="bi bi-alarm"></i>
-
     <div
       class="d-flex flex-column sidebar showSidebar overflow-y-scroll overflow-x-hidden"
     >
       <div class="container">
-        <!-- <div align="center" class="d-flex flex-column">
-          <div class="mt-2">
-            <img class="w-75 h-75" src="/static/sidebarLogo.jpg"></img>
-          </div>
-        </div> -->
+        <div class="mt-2" align="center">
+          <img class="w-48 h-48" src="/static/sidebarLogo.jpg" alt="" />
+        </div>
 
-        <div class="d-flex mt-2 flex-column gap-3 link">
-          <!-- <div v-for="(path, index) in links" :key="index">
+        <div class="flex flex-col mt-2 gap-3 link">
+          <div v-for="(path, index) in links" :key="index">
             <nuxt-link :to="path.to">
-              <div class="d-flex ps-4 pb-2 gap-4">
-                <div class="mt-3 text-white">
-                  <i :class="`bi bi-${path.icon}`" :style="{ fontSize: '1.5em' }"></i>
+              <div class="flex ps-4 pb-2 gap-4">
+                <div class="text-white">
+                  <Icon :name="`${path.icon}`"></Icon>
                 </div>
-                <div class="pt-3 text-white font-weight-bold">
+                <div class="text-white font-bold">
                   <div>{{ $t(path.name) }}</div>
                 </div>
               </div>
             </nuxt-link>
-          </div> -->
+          </div>
 
           <!-- product management -->
+
+          <div @click="toggleIcon1">
+            <div class="flex ps-4 pb-2 gap-4 cursor-pointer">
+              <div class="text-white">
+                <Icon name="bi:stack"></Icon>
+              </div>
+
+              <div class="text-white font-bold flex align-baseline">
+                <div>{{ $t("product_management") }}</div>
+                <div class="px-2 mt-[-5px]">
+                  <Icon v-if="!isCollapsed1" name="ic:baseline-arrow-right"></Icon>
+                  <Icon v-else name="ic:baseline-arrow-left"></Icon>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- <div @click="toggleIcon1" style="border: 0" data-bs-toggle="collapse" href="#collapse-product" role="button" aria-expanded="false" aria-controls="collapse-product">
             <div class="d-flex ps-4 pb-2 gap-4" style="cursor: pointer">
               <div class="mt-3 text-white">
@@ -122,7 +135,7 @@ const links = reactive([
   {
     to: "/seller_requesting",
     name: "seller_requesting",
-    icon: "diagram-3-fill",
+    icon: "material-symbols-light:action-key-outline",
   },
 ]);
 
@@ -130,17 +143,17 @@ const product_sub_links = reactive([
   {
     to: "/product_management/today_product_sale",
     name: "today_product_sale",
-    icon: "box",
+    icon: "bi:box",
   },
   {
     to: "/product_management/product_by_seller",
     name: "product_by_seller",
-    icon: "shop",
+    icon: "hugeicons:house-02",
   },
   {
     to: "/product_management/category",
     name: "category",
-    icon: "pie-chart",
+    icon: "dashicons:chart-pie",
   },
   {
     to: "/product_management/unit_type",

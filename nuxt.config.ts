@@ -57,9 +57,16 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/i18n"],
+  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/i18n", "@nuxt/icon"],
 
   image: {},
+
+  // from nuxt icon, please go to website https://nuxt.com/modules/icon
+  icon: {
+    provider: "server",
+    size: "30px",
+    mode: "css",
+  },
 
   i18n: {
     locales: [
