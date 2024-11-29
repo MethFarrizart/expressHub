@@ -36,7 +36,11 @@ export default {
       // apply whole page use with Hanuman font
       fontFamily: {
         custom: ["Hanuman", "sans-serif", "Roboto"], // Add your custom font family
-        size: "17px"
+      },
+
+      // apply for text-
+      fontSize: {
+        base: "15px", // Default font size
       },
 
       /* apply for only width, height, margin and padding.  
@@ -49,12 +53,11 @@ export default {
       },
 
       // apply for media queries responsive
-      screen: {
+      screens: {
         sm: "640px",
         md: "768px",
         lg: "1024px",
         xl: "1280px",
-        "2xl": "1536px",
       },
 
       borderRadius: {
@@ -74,6 +77,11 @@ export default {
       // apply for tracking-*
       letterSpacing: {
         tight: "0.5em",
+      },
+
+      transitionProperty: {
+        height: "height",
+        spacing: "margin, padding",
       },
     },
   },
@@ -118,7 +126,16 @@ export default {
           border: "1px solid grey",
           textDecoration: "none !important",
           cursor: "pointer",
-        }
+        },
+
+        ".main-btn": {
+          borderRadius: "25px",
+          fontSize: "15px",
+          backgroundColor: theme("colors.primary_color"),
+          boxShadow: "none",
+          border: "none",
+          color: theme("colors.text_color"),
+        },
       });
     }),
   ],

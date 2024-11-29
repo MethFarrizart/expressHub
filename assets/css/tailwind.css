@@ -4,13 +4,28 @@
 
 @layer base {
   body {
-    @apply font-custom font-size;
+    @apply font-custom text-base;
+  }
+
+  .main-btn:hover {
+    @apply bg-hover_background shadow-none;
   }
 }
 
-/* .langBtn{
-  border-radius: 40px;
-  border: 1px solid grey;
-  text-decoration: none !important;
-  cursor: pointer;
+/* @screen lg {
+  body {
+    @apply text-lg;
+  }
+}
+
+@screen md {
+  body {
+    @apply text-md;
+  }
+}
+
+@screen sm {
+  body {
+    @apply text-sm;
+  }
 } */

@@ -64,7 +64,7 @@ export default defineNuxtConfig({
   // from nuxt icon, please go to website https://nuxt.com/modules/icon
   icon: {
     provider: "server",
-    size: "30px",
+    size: "1.5em",
     mode: "css",
   },
 

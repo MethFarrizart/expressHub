@@ -23,7 +23,6 @@
           </div>
 
           <!-- product management -->
-
           <div @click="toggleIcon1">
             <div class="flex ps-4 pb-2 gap-4 cursor-pointer">
               <div class="text-white">
@@ -32,88 +31,60 @@
 
               <div class="text-white font-bold flex align-baseline">
                 <div>{{ $t("product_management") }}</div>
-                <div class="px-2 mt-[-5px]">
+                <div class="px-2 mt-[-2px]">
                   <Icon v-if="!isCollapsed1" name="ic:baseline-arrow-right"></Icon>
-                  <Icon v-else name="ic:baseline-arrow-left"></Icon>
+                  <Icon v-else name="ic:baseline-arrow-drop-down"></Icon>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- <div @click="toggleIcon1" style="border: 0" data-bs-toggle="collapse" href="#collapse-product" role="button" aria-expanded="false" aria-controls="collapse-product">
-            <div class="d-flex ps-4 pb-2 gap-4" style="cursor: pointer">
-              <div class="mt-3 text-white">
-                <i class="bi bi-stack" :style="{ fontSize: '1.5em' }"></i>
-              </div>
-              <div class="pt-3 text-white font-weight-bold">
-                {{ $t("product_management") }}
-                <i
-                  v-if="!isCollapsed1"
-                  class="angle-right px-3 bi bi-caret-right-fill"
-                ></i>
-                <i
-                  v-else
-                  class="angle-down px-3 bi bi-caret-down-fill"
-                ></i>
+          <div v-if="isCollapsed1">
+            <div class="flex flex-col gap-2 mx-12 mt-[-10px] cursor-pointer">
+              <div v-for="(path, index) in product_sub_links" :key="index">
+                <nuxt-link :to="path.to">
+                  <div class="flex gap-4">
+                    <div class="mt-3 text-white">
+                      <Icon :name="`${path.icon}`"></Icon>
+                    </div>
+                    <div class="pt-3 text-white font-bold">{{ $t(path.name) }}</div>
+                  </div>
+                </nuxt-link>
               </div>
             </div>
           </div>
 
-          <div class="collapse" id="collapse-product">
-            <div class="d-flex flex-column gap-2 ps-5 pb-2" style="cursor: pointer">
-              <div v-for="(path, index) in product_sub_links" :key="index">
-                <nuxt-link :to="path.to">
-                  <div class="d-flex pb-2 gap-4">
-                    <div class="mt-3 text-white">
-                      <i :class="`bi bi-${path.icon}`" :style="{ fontSize: '1.5em' }"></i>
-                    </div>
-                    <div class="pt-3 text-white font-weight-bold">
-                      <div>{{ $t(path.name) }}</div>
-                    </div>
-                  </div>
-                </nuxt-link>
-              </div>
-            </div>
-          </div> -->
-
           <!-- setting -->
-          <!-- <div @click="toggleIcon2" style="border: 0" data-bs-toggle="collapse" href="#collapse-setting" role="button" aria-expanded="false" aria-controls="collapse-setting">
-            <div class="d-flex ps-4 pb-2 gap-4" style="cursor: pointer">
-              <div class="mt-3 text-white">
-                <i class="bi bi-gear-fill" :style="{ fontSize: '1.5em' }" animation="spin"></i>
+          <div @click="toggleIcon2">
+            <div class="flex ps-4 pb-2 gap-4 cursor-pointer">
+              <div class="text-white">
+                <Icon name="grommet-icons:settings-option"></Icon>
               </div>
-              <div class="pt-3 text-white font-weight-bold">
-                {{ $t("setting") }}
-                <i
-                  v-if="!isCollapsed2"
-                  class="angle-right px-3 bi bi-caret-right-fill"
-                  scale="1."
-                ></i>
-                <i
-                  v-else
-                  class="angle-down px-3 bi bi-caret-down-fill"
-                  scale="1."
-                ></i>
+
+              <div class="text-white font-bold flex align-baseline">
+                <div>{{ $t("setting") }}</div>
+                <div class="px-2 mt-[-2px]">
+                  <Icon v-if="!isCollapsed2" name="ic:baseline-arrow-right"></Icon>
+                  <Icon v-else name="ic:baseline-arrow-drop-down"></Icon>
+                </div>
               </div>
             </div>
-          </div> -->
+          </div>
 
-          <!-- <div class="collapse" id="collapse-setting">
-            <div class="d-flex flex-column gap-2 ps-5 pb-2" style="cursor: pointer">
+          <div v-if="isCollapsed2">
+            <div class="flex flex-col gap-2 mx-12 mt-[-10px] cursor-pointer">
               <div v-for="(path, index) in sub_links" :key="index">
                 <nuxt-link :to="path.to">
-                  <div class="d-flex pb-2 gap-4">
+                  <div class="flex gap-4">
                     <div class="mt-3 text-white">
-                      <i :class="`bi bi-${path.icon}`" :style="{ fontSize: '1.5em' }"></i>
+                      <Icon :name="`${path.icon}`"></Icon>
                     </div>
-                    <div class="pt-3 text-white font-weight-bold">
-                      <div>{{ $t(path.name) }}</div>
-                    </div>
+                    <div class="pt-3 text-white font-bold">{{ $t(path.name) }}</div>
                   </div>
                 </nuxt-link>
               </div>
             </div>
-          </div> -->
+          </div>
         </div>
       </div>
     </div>
@@ -135,7 +106,7 @@ const links = reactive([
   {
     to: "/seller_requesting",
     name: "seller_requesting",
-    icon: "material-symbols-light:action-key-outline",
+    icon: "bi:diagram-3-fill",
   },
 ]);
 
@@ -148,17 +119,17 @@ const product_sub_links = reactive([
   {
     to: "/product_management/product_by_seller",
     name: "product_by_seller",
-    icon: "hugeicons:house-02",
+    icon: "bi:shop",
   },
   {
     to: "/product_management/category",
     name: "category",
-    icon: "dashicons:chart-pie",
+    icon: "bi:pie-chart",
   },
   {
     to: "/product_management/unit_type",
     name: "unit_type",
-    icon: "x-diamond",
+    icon: "grommet-icons:apps",
   },
 ]);
 
@@ -166,23 +137,23 @@ const sub_links = reactive([
   {
     to: "/setting/register",
     name: "register",
-    icon: "clipboard-check",
+    icon: "bi:clipboard2-check",
   },
   {
     to: "/setting/role",
     name: "role",
-    icon: "dice-5",
+    icon: "bi:dice-5",
   },
   {
     to: "/setting/admin_list",
     name: "admin_list",
-    icon: "person-lines-fill",
+    icon: "bi:person-fill-check",
   },
 
   {
     to: "/setting/admin_deleted",
     name: "admin_deleted",
-    icon: "person-x-fill",
+    icon: "bi:person-fill-x",
   },
 ]);
 

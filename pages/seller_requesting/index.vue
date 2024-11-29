@@ -1,7 +1,7 @@
 <template>
   <admin-form
     :title="$t('seller_requesting')"
-    iconName="diagram-3-fill"
+    iconName="bi:diagram-3-fill"
     :tableHeader="headers"
     :tableData="items"
     :enableSort="true"

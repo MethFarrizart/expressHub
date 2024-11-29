@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout>
-    <!-- <NuxtPage />  -->
+    <NuxtPage />
   </NuxtLayout>
 
   <!-- <div class="font-bold text-9xl mt-10">fagg</div>
