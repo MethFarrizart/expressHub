@@ -21,8 +21,12 @@
     @clickPagination="get()"
     @getDataByFilter="get()"
   >
-    <template #cell(gender)="data">
-      <span style="font-weight: bold">{{ data.value }}</span>
+    <template #cell(gender)="row">
+      <div class="text-red font-bold">{{ row.item.gender }}</div>
+    </template>
+
+    <template #cell(seller_name)="row">
+      <div class="text-red font-bold">{{ row.item.seller_name }}</div>
     </template>
   </admin-form>
 </template>
@@ -153,7 +157,7 @@ const get = () => {
       image: "/images/user.jpg",
       seller_name: "John Doe",
       store_name: "John's Store",
-      gender: "Male",
+      gender: "FeMale",
       dob: "1990-01-01",
       phone_number: "0123456789",
       status_id: 1,

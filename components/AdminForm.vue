@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="main-content">
-      <div class="container mt-[70px]">
+      <div class="container-fluid mt-[70px]">
         <div
           class="bg-white p-4 shadow-lg rounded-[15px] border-t-[3px] border-primary_color"
         >
@@ -73,9 +73,9 @@
       </div>
 
       <!-- table Data -->
-      <div class="container mt-5">
+      <div class="container-fluid mt-5">
         <div class="row">
-          <div class="bg-white p-4 border shadow" style="border-radius: 15px">
+          <div class="bg-white p-4 border shadow-lg rounded-[15px]">
             <div class="flex justify-between mt-2">
               <div class="flex gap-1">
 
@@ -132,7 +132,7 @@
 
                     <Icon name="ic:baseline-arrow-drop-down" class="-mt-1"></Icon>
                   </div>
-                  
+
                   <div
                     v-if="sortableValue"
                     class="max-h-64 overflow-y-auto absolute left-0 z-10 w-52 mt-2 origin-top-right rounded-lg bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"
@@ -141,101 +141,84 @@
                     aria-labelledby="menu-button"
                     tabindex="-1"
                   >
+                    <div
+                        class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                        role="none"
+                        @click="resetFilterSort"
+                      >
+                        <div class="p-2">{{ $t("reset") }}</div>
+                    </div>
 
-                    <div class="py-1 px-2 w-100">
-                      <div class="hover:bg-gray-100 cursor-pointer p-2" @click="resetFilterSort">
-                        {{ $t("reset") }}
-                      </div>
-                      <div
-                        class="hover:bg-gray-100 cursor-pointer"
+                    <div
+                        class="hover:bg-gray-100 cursor-pointer py-1 px-2"
                         role="none"
                         v-for="(sortByOption, index) in sortByOptions" :key="index"
                         @click="clickSortByOption(sortByOption.key, sortByOption.label)"
                       >
-                        <div class="p-2"> {{ sortByOption.label }}</div>
-                      </div>
+                        <div class="p-2">{{ sortByOption.label }}</div>
                     </div>
                   </div>
                 </div>
 
-
-                <!-- <b-dropdown
-                  v-if="props.enableSort"
-                  v-model="props.sortBy"
-                  variant="outline-muted"
-                  size="sm"
-                  class="main-dropdown text-white"
-                  :text="
-                    props.sortBy == ''
-                      ? $t('sort')
-                      : $t('sort_by') + ' : ' + `${sortByLabel}`
-                  "
-                  menu-class="scrollingDropDown"
-                >
-                  <b-dropdown-item @click="resetFilterSort">
-                    <div class="p-1">
-                      {{ $t("reset") }}
-                    </div>
-                  </b-dropdown-item>
-
-                  <div v-for="(sortByOption, index) in sortByOptions" :key="index">
-                    <b-dropdown-item
-                      style="font-size: 17px"
-                      @click="clickSortByOption(sortByOption.key, sortByOption.label)"
+                 <!-- set sort Type options ASC <=> DESC -->
+                <div class="relative inline-block text-left bg-primary_color rounded-[15px]">
+                  <div
+                    @click="toggleSortType"
+                    class="flex hover:bg-hover_background w-full text-white gap-2 px-3 py-2 text-sm font-semibold rounded-[15px]">
+                    <input
+                      type="submit"
+                      id="menu-button"
+                      v-if="props.sortBy"
+                      v-model="props.sortBy"
                     >
-                      <div class="p-1">
-                        {{ sortByOption.label }}
-                      </div>
-                    </b-dropdown-item>
+                      {{ props.sortType == 'asc' ? $t('ascending') : $t('descending')}}
+                    </input>
+
+                    <Icon name="ic:baseline-arrow-drop-down" class="-mt-1"></Icon>
                   </div>
-                </b-dropdown> -->
+                  <div
+                    v-if="sortTypeValue"
+                    class="max-h-64 overflow-y-auto absolute left-0 z-10 w-36 mt-2 origin-top-right rounded-lg bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"
+                    role="menu"
+                    aria-orientation="vertical"
+                    aria-labelledby="menu-button"
+                    tabindex="-1"
+                    >
+                      <div
+                        class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                        role="none"
+                        @click="clickChangeSortType('asc')"
+                      >
+                      <div class="p-2">{{ $t("ascending") }}</div>
+                  </div>
 
-                <!-- set sort Type options ASC <=> DESC -->
-                <!-- <b-dropdown
-                  v-if="props.sortBy"
-                  size="sm"
-                  variant="outline-muted"
-                  class="main-dropdown text-white"
-                  :text="props.sortType == 'asc' ? $t('ascending') : $t('descending')"
-                >
-                  <b-dropdown-item
-                    style="font-size: 17px"
-                    @click="clickChangeSortType('asc')"
-                  >
-                    <div class="p-1">
-                      {{ $t("ascending") }}
-                    </div>
-                  </b-dropdown-item>
-
-                  <b-dropdown-item
-                    style="font-size: 17px"
-                    @click="clickChangeSortType('desc')"
-                  >
-                    <div class="p-1">
-                      {{ $t("descending") }}
-                    </div>
-                  </b-dropdown-item>
-                </b-dropdown> -->
+                  <div
+                      class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                      role="none"
+                      @click="clickChangeSortType('desc')"
+                    >
+                      <div class="p-2">{{ $t("descending") }}</div>
+                  </div>
+                </div>
+                </div>
               </div>
 
-              <div class="d-flex gap-2">
+              <div class="flex gap-2">
                 <!-- set search box -->
                 <div v-if="props.setSearchBox">
-                  <b-form>
-                    <b-form-input
+                    <input
                       :placeholder="$t('search')"
                       type="text"
                       @input="emit('filterSearch')"
                       v-model="props.filter.search"
-                      class="searchBox"
+                      class="rounded-xl h-[30px] border-[1px] px-3 border-primary_color focus:outline-hover_background text-[13] shadow-none"
                     >
-                    </b-form-input>
-                  </b-form>
+                    </input>
                 </div>
 
                 <!-- printPDF -->
                 <div v-if="props.isSetprintPDF">
-                  <b-button class="main-btn d-flex gap-2" @click="emit('printPDF')">
+                  <b-button class="main-btn px-4 py-1 flex gap-2" @click="emit('printPDF')">
                     <i class="bi bi-printer"></i>
                     {{ $t("print") }}
                   </b-button>
@@ -243,42 +226,43 @@
               </div>
             </div>
 
-            <!-- table -->
-            <b-table
-              class="mt-3 custom-table"
-              hover
-              no-border-collapse
-              :head-variant="props.green"
-              responsive
-              no-local-sorting
-              :fields="props.tableHeader"
-              :items="props.tableData"
-              select-mode="single"
-              selected-variant="active"
-              tbody-tr-class="padding-item"
-              thead-tr-class="header-style"
-              :empty-text="$t('there_are_no_records_to_show')"
-              show-empty
-            >
-              <!-- loop slot in template from header -->
-              <!-- <template
-                  v-for="slot in props.tableHeader"
-                  v-slot:[`cell.${slot.key}`]="{ row }"
+            <table class="rounded-t-[15px] w-full overflow-hidden mt-5">
+              <thead class="leading-10 bg-primary_color text-white">
+                <tr>
+                  <!-- table header -->
+                  <th v-for="header in props.tableHeader" :key="header.key" :class="[ header.class ]">{{ header.label }}</th>
+                </tr>
+              </thead>
+              <tbody class=" leading-[3rem]">
+                <!-- table data -->
+                <tr
+                  v-for="item in props.tableData"
+                  :key="item.id"
+                   class="hover:bg-gray-200 border"
                 >
-                  <slot :name="`cell.${slot.key}`" :row="row" />
-                </template> -->
-            </b-table>
+                  <slot 
+                  v-for="header in props.tableHeader"
+                  :key="header.key"
+                  :name="`cell(${header.key})`"
+                  v-bind="{ ...header, item }"
+                  >
+                    <td :class="[ header.class ]">{{ item[header.key] }}</td>
+                  </slot>
+                </tr>
+              </tbody>
+            </table>
+
 
             <!-- pagination -->
             <div class="row">
-              <b-col cols="2">
+              <!-- <b-col cols="2">
                 {{ props.pagination.from }} -
                 {{ props.pagination.to }}
                 {{ $t("of") }}
                 {{ props.pagination.total_rows }}
-              </b-col>
+              </b-col> -->
 
-              <b-col cols="10">
+              <!-- <b-col cols="10">
                 <div class="overflow-auto">
                   <b-pagination
                     align="center"
@@ -290,20 +274,20 @@
                     @input="emit('clickPagination')"
                   >
                     <template #first-text>
-                      <i class="bi bi-chevron-bar-left"></i>
+                      <Icon name="bi bi-chevron-bar-left"></Icon>
                     </template>
                     <template #prev-text>
-                      <i class="bi bi-chevron-left"></i>
+                      <Icon name="bi bi-chevron-left"></Icon>
                     </template>
                     <template #next-text>
-                      <i class="bi bi-chevron-right"></i>
+                      <Icon name="bi bi-chevron-right"></Icon>
                     </template>
                     <template #last-text>
-                      <i class="bi bi-chevron-bar-right"></i>
+                      <Icon name="bi bi-chevron-bar-right"></Icon>
                     </template>
                   </b-pagination>
                 </div>
-              </b-col>
+              </b-col> -->
             </div>
           </div>
         </div>
@@ -374,6 +358,11 @@ const props = defineProps({
     default: false,
   },
 
+  class: {
+    type: String,
+    default: "",
+  },
+
   sortBy: {
     type: String,
     default: null,
@@ -403,6 +392,8 @@ const sortByLabel = ref(null);
 
 const paginationValue = ref(false);
 const sortableValue = ref(false); 
+const sortTypeValue = ref(false); 
+
 
 onMounted(() => {
   sortByLabel.value = props.sortBy ? JSON.stringify($t(props.sortBy)) : "";
@@ -450,9 +441,14 @@ const toggleSortable = () => {
   sortableValue.value =!sortableValue.value;
 };
 
+const toggleSortType = () => {
+  sortTypeValue.value =!sortTypeValue.value;
+};
+
 const toggleFilterCollapse = () => {
   setFilterCollapseIcon.value = !setFilterCollapseIcon.value;
 };
+
 
 const togglePagination = () => {
   paginationValue.value = !paginationValue.value;

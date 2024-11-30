@@ -10,6 +10,18 @@
   .main-btn:hover {
     @apply bg-hover_background shadow-none;
   }
+
+  .right {
+    @apply text-end;
+  }
+
+  .left {
+    @apply text-start;
+  }
+
+  .center {
+    @apply text-center;
+  }
 }
 
 /* @screen lg {
