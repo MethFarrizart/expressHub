@@ -39,20 +39,29 @@
             </div>
           </div>
 
-          <div v-if="isCollapsed1">
-            <div class="flex flex-col gap-2 mx-12 mt-[-10px] cursor-pointer">
-              <div v-for="(path, index) in product_sub_links" :key="index">
-                <nuxt-link :to="path.to">
-                  <div class="flex gap-4">
-                    <div class="mt-3 text-white">
-                      <Icon :name="`${path.icon}`"></Icon>
+          <transition
+            enter-active-class="transition ease-out duration-200"
+            enter-from-class="opacity-0 scale-100"
+            enter-to-class="opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-150"
+            leave-from-class="opacity-100 scale-100"
+            leave-to-class="opacity-0 scale-100"
+          >
+            <div v-if="isCollapsed1">
+              <div class="flex flex-col gap-2 mx-12 mt-[-10px] cursor-pointer">
+                <div v-for="(path, index) in product_sub_links" :key="index">
+                  <nuxt-link :to="path.to">
+                    <div class="flex gap-4">
+                      <div class="mt-3 text-white">
+                        <Icon :name="`${path.icon}`"></Icon>
+                      </div>
+                      <div class="pt-3 text-white font-bold">{{ $t(path.name) }}</div>
                     </div>
-                    <div class="pt-3 text-white font-bold">{{ $t(path.name) }}</div>
-                  </div>
-                </nuxt-link>
+                  </nuxt-link>
+                </div>
               </div>
             </div>
-          </div>
+          </transition>
 
           <!-- setting -->
           <div @click="toggleIcon2">
