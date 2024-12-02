@@ -1,114 +1,135 @@
 <template>
-  <div>
-    <b-dropdown
-      class="main-dropdown text-white"
-      variant="outline-muted"
-      style="width: 55px"
-      size="sm"
-    >
-      <template #button-content>
-        <i class="mb-1 text-white bi bi-gear-fill"></i>
-      </template>
-      <!-- update button -->
-      <b-dropdown-item
-        v-if="props.updateAction"
-        type="button"
-        @click="emit('updateItem')"
-        style="font-size: 17px"
-      >
-        <div class="d-flex gap-4 p-1 mt-1">
-          <i variant="success" class="mt-1 bi bi-pencil-square"></i>
-          <span> {{ $t("update") }}</span>
-        </div>
-      </b-dropdown-item>
+    <div>
+        <div class="flex justify-center mt-2">
+            <div
+                @click="toggleActionButton"
+                class="main-dropdown flex hover:bg-hover_background text-white gap-2 p-2 text-sm font-semibold rounded-[15px]"
+            >
+                <Icon name="bi-gear-fill"></Icon>
+                <Icon name="ic:baseline-arrow-drop-down"></Icon>
+            </div>
 
-      <!-- delete button -->
-      <b-dropdown-item
-        v-if="props.deleteAction"
-        type="button"
-        @click="emit('deleteItem')"
-        style="font-size: 17px"
-      >
-        <div class="d-flex gap-4 p-1 mt-2">
-          <i variant="danger" class="mt-1 bi bi-trash"></i>
-          <span>{{ $t("delete") }}</span>
-        </div>
-      </b-dropdown-item>
+            <div
+                v-if="toggleButton"
+                class="absolute left-10 z-10 w-52 mt-10 origin-top-right rounded-lg bg-white shadow-lg ring-1 ring-black/5"
+                role="menu"
+                aria-orientation="vertical"
+                aria-labelledby="menu-button"
+                tabindex="-1"
+            >
+                <div
+                    class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                    role="none"
+                    v-if="props.updateAction"
+                    @click="emit('updateItem')"
+                >
+                    <div class="p-1 flex gap-4 mt-2">
+                        <Icon
+                            class="mt-3 text-primary_color"
+                            name="bi-pencil-square"
+                        ></Icon>
+                        <span>{{ $t("update") }}</span>
+                    </div>
+                </div>
+                <div
+                    class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                    role="none"
+                    v-if="props.deleteAction"
+                    @click="emit('deleteItem')"
+                >
+                    <div class="p-1 flex gap-4 mt-2">
+                        <Icon class="mt-3 text-red" name="bi-trash"></Icon>
+                        <span>{{ $t("delete") }}</span>
+                    </div>
+                </div>
 
-      <!-- show button -->
-      <b-dropdown-item
-        v-if="props.showAction"
-        type="button"
-        @click="emit('showItem')"
-        style="font-size: 17px"
-      >
-        <div class="d-flex gap-4 p-1 mt-2">
-          <i variant="info" class="mt-1 bi bi-eye"></i>
-          <span>{{ $t("show") }}</span>
-        </div>
-      </b-dropdown-item>
+                <div
+                    class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                    role="none"
+                    v-if="props.showAction"
+                    @click="emit('showItem')"
+                >
+                    <div class="p-1 flex gap-4 mt-2">
+                        <Icon
+                            class="mt-3 text-bootstrap_primary_color"
+                            name="bi-eye"
+                        ></Icon>
+                        <span>{{ $t("show") }}</span>
+                    </div>
+                </div>
 
-      <!-- confirm button -->
-      <b-dropdown-item
-        v-if="props.confirmAction"
-        type="button"
-        @click="emit('confirmItem')"
-        style="font-size: 17px"
-      >
-        <div class="d-flex gap-4 p-1 mt-2">
-          <i variant="success" class="mt-1 bi bi-shield-shaded"></i>
-          <span>{{ $t("confirm") }}</span>
-        </div>
-      </b-dropdown-item>
+                <div
+                    class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                    role="none"
+                    v-if="props.confirmAction"
+                    @click="emit('confirmItem')"
+                >
+                    <div class="p-1 flex gap-4 mt-2">
+                        <Icon
+                            class="mt-3 text-primary_color"
+                            name="bi-shield-shaded"
+                        ></Icon>
+                        <span>{{ $t("confirm") }}</span>
+                    </div>
+                </div>
 
-      <!-- recover admin button -->
-      <b-dropdown-item
-        v-if="props.recoverAction"
-        type="button"
-        @click="emit('recoverItem')"
-        style="font-size: 17px"
-      >
-        <div class="d-flex gap-4 p-1 mt-2">
-          <i variant="success" class="mt-1 bi bi-arrow-repeat"></i>
-          <span>{{ $t("recover") }}</span>
+                <div
+                    class="py-1 px-2 hover:bg-gray-100 cursor-pointer"
+                    role="none"
+                    v-if="props.recoverAction"
+                    @click="emit('recoverItem')"
+                >
+                    <div class="p-1 flex gap-4 mt-2">
+                        <Icon
+                            class="mt-3 text-primary_color"
+                            name="bi-arrow-repeat"
+                        ></Icon>
+                        <span>{{ $t("recover") }}</span>
+                    </div>
+                </div>
+            </div>
         </div>
-      </b-dropdown-item>
-    </b-dropdown>
-  </div>
+    </div>
 </template>
 
 <script setup>
-import { defineEmits, defineProps } from "vue";
+    import { ref, defineEmits, defineProps } from "vue";
 
-const props = defineProps({
-  updateAction: {
-    type: Boolean,
-    default: false,
-  },
-  deleteAction: {
-    type: Boolean,
-    default: false,
-  },
-  showAction: {
-    type: Boolean,
-    default: false,
-  },
-  confirmAction: {
-    type: Boolean,
-    default: false,
-  },
+    const toggleButton = ref(false);
 
-  recoverAction: {
-    type: Boolean,
-    default: false,
-  },
-});
+    const props = defineProps({
+        updateAction: {
+            type: Boolean,
+            default: false,
+        },
+        deleteAction: {
+            type: Boolean,
+            default: false,
+        },
+        showAction: {
+            type: Boolean,
+            default: false,
+        },
+        confirmAction: {
+            type: Boolean,
+            default: false,
+        },
 
-const emit = defineEmits([
-  "deleteItem",
-  "updateItem",
-  "showItem",
-  "confirmItem",
-  "recoverItem",
-]);
+        recoverAction: {
+            type: Boolean,
+            default: false,
+        },
+    });
+
+    const emit = defineEmits([
+        "deleteItem",
+        "updateItem",
+        "showItem",
+        "confirmItem",
+        "recoverItem",
+    ]);
+
+    const toggleActionButton = () => {
+        toggleButton.value = !toggleButton.value;
+    };
 </script>

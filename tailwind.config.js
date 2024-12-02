@@ -136,6 +136,16 @@ export default {
           border: "none",
           color: theme("colors.text_color"),
         },
+
+
+        ".main-dropdown": {
+          borderRadius: "50px",
+          backgroundColor: theme("colors.primary_color"),
+          border: "none",
+          color: theme("colors.text_color"),
+          boxShadow: "none",
+          padding: 10,
+        }
       });
     }),
   ],

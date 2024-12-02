@@ -11,6 +11,10 @@
     @apply bg-hover_background shadow-none;
   }
 
+  .main-dropdown:hover {
+    @apply bg-hover_background shadow-none;
+  }
+
   .right {
     @apply text-end;
   }
