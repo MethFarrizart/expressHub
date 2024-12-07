@@ -102,7 +102,7 @@ export default {
           top: 0,
           height: "100%",
           transition: "all 0.3s ease",
-          "&.active ~ .main-content": {
+          ".main-content": {
             left: 0,
             width: "calc(100% - 0px)",
           },
@@ -137,7 +137,6 @@ export default {
           color: theme("colors.text_color"),
         },
 
-
         ".main-dropdown": {
           borderRadius: "50px",
           backgroundColor: theme("colors.primary_color"),
@@ -145,7 +144,15 @@ export default {
           color: theme("colors.text_color"),
           boxShadow: "none",
           padding: 10,
-        }
+        },
+
+        // ".pagination": {
+        //   display: "flex",
+        //   justifyContent: "center" /* Align pagination links in the center */,
+        //   alignItems: "center",
+        //   listStyle: "none" /* Remove default list styles */,
+        //   padding: "0 15px" /* Remove default padding */,
+        // },
       });
     }),
   ],

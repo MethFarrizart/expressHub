@@ -341,25 +341,34 @@
 
             <!-- pagination -->
             <div class="row">
-              <div class="flex items-center justify-center mt-4">
+              <div class="flex items-center justify-center mt-5">
                 <!-- Previous Button -->
+
+                <button
+                  @click="goToNumberFirstPage(props.pagination.current_page)"
+                  :disabled="currentPage === 1"
+                  class="pagination text-[10px]"
+                >
+                  <Icon name="bi-chevron-bar-left"></Icon>
+                </button>
+
                 <button
                   @click="goToPage(currentPage - 1)"
                   :disabled="currentPage === 1"
-                  class="px-4 py-2 text-sm font-medium border rounded-l-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  class="pagination text-[10px]"
                 >
-                  Previous
+                  <Icon name="bi-chevron-left"></Icon>
                 </button>
 
                 <!-- Page Numbers -->
-                <div class="flex">
+                <div class="flex gap-2">
                   <!-- Page 1 -->
                   <button
-                    v-if="shouldShowPage(1)"
-                    @click="goToPage(1)"
-                    :class="getButtonClasses(1)"
+                    v-if="shouldShowPage(props.pagination.current_page)"
+                    @click="goToPage(props.pagination.current_page)"
+                    :class="getButtonClasses(props.pagination.current_page)"
                   >
-                    1
+                    {{ props.pagination.current_page }}
                   </button>
 
                   <!-- Ellipses before the first visible range -->
@@ -394,9 +403,17 @@
                 <button
                   @click="goToPage(currentPage + 1)"
                   :disabled="currentPage === totalPages"
-                  class="px-4 py-2 text-sm font-medium border rounded-r-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  class="pagination text-[10px]"
                 >
-                  Next
+                  <Icon name="bi-chevron-right"></Icon>
+                </button>
+
+                <button
+                  @click="goToPage(currentPage + 1)"
+                  :disabled="currentPage === totalPages"
+                  class="pagination text-[10px]"
+                >
+                  <Icon name="bi-chevron-bar-right"></Icon>
                 </button>
               </div>
 
@@ -524,8 +541,8 @@ const props = defineProps({
   },
 });
 
-const currentPage = ref(1); // Current page
-const totalPages = ref(20); // Total number of pages
+const currentPage = ref(props.pagination.current_page); // Current page
+const totalPages = ref(props.pagination.per_page); // Total number of pages
 
 const setFilterCollapseIcon = ref(false);
 const pageOptions = ref([10, 20, 30, 40, 50, 100]);
@@ -547,7 +564,7 @@ onMounted(() => {
 // Determines the visible page range (window size = 5)
 const visiblePages = computed(() => {
   const range = [];
-  const windowSize = 5;
+  const windowSize = 3;
   const start = Math.max(2, currentPage.value - Math.floor(windowSize / 2));
   const end = Math.min(totalPages.value - 1, start + windowSize - 1);
 
@@ -634,8 +651,17 @@ const goToPage = (page) => {
 // Dynamic classes for buttons
 const getButtonClasses = (page) => {
   return [
-    "px-4 py-2 text-sm font-medium border",
+    "pagination",
     page === currentPage.value
+      ? "bg-blue-500 text-white border-blue-500"
+      : "bg-white text-gray-700 border-gray-300",
+  ];
+};
+
+const goToNumberFirstPage = (current_page) => {
+  return [
+    "pagination",
+    current_page
       ? "bg-blue-500 text-white border-blue-500"
       : "bg-white text-gray-700 border-gray-300",
   ];
