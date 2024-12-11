@@ -57,7 +57,13 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/i18n", "@nuxt/icon", "nuxt-mongoose"],
+  modules: [
+    "@pinia/nuxt",
+    "@nuxt/image",
+    "@nuxtjs/i18n",
+    "@nuxt/icon",
+    "nuxt-mongoose",
+  ],
 
   image: {},
 
@@ -105,7 +111,7 @@ export default defineNuxtConfig({
     "~/plugins/sweetalert.ts",
     // "~/plugins/bootstrapVue.ts",
     "~/plugins/formWizard.ts",
-    "~/plugins/inertia.client.ts",
+    // "~/plugins/inertia.client.ts",
   ],
 
   pinia: {
