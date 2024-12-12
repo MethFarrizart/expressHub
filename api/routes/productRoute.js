@@ -7,7 +7,7 @@ import { destroy } from "../controllers/ProductController.js";
 
 const router = express.Router();
 
-// define routes
+// defining route
 router.post("/store", store);
 router.post("/update", update);
 router.post("/delete", destroy);
