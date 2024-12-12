@@ -97,13 +97,20 @@ export default defineNuxtConfig({
     },
   },
 
+  // runtimeConfig: {
+  //   public: {
+  //     API_URL: process.env.BASE_URL,
+  //     baseURL: process.env.API_URL,
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   },
+  // },
+
   runtimeConfig: {
     public: {
-      API_URL: process.env.BASE_URL,
-      baseURL: process.env.API_URL,
-      headers: {
-        "Content-Type": "application/json",
-      },
+      API_URL: process.env.API_URL,
+      // BASE_URL: process.env.BASE_URL,
     },
   },
 
@@ -112,6 +119,7 @@ export default defineNuxtConfig({
     // "~/plugins/bootstrapVue.ts",
     "~/plugins/formWizard.ts",
     // "~/plugins/inertia.client.ts",
+    "~/plugins/axios.js",
   ],
 
   pinia: {

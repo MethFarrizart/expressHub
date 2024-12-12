@@ -3,6 +3,7 @@ import Product from "../models/Product.js";
 export const get = async (req, res, next) => {};
 
 export const store = async (req, res, next) => {
+  console.log(req.body);
   const { name, qty, price } = req.body;
 
   try {

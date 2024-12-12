@@ -46,8 +46,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 import axios from "axios";
+
+const config = useRuntimeConfig();
 
 const form = ref({
   product: null,
@@ -56,9 +58,14 @@ const form = ref({
 });
 
 const insertProduct = async () => {
-  // console.log(form.value);
-  // return;
-  const { data } = await axios.post("http://localhost:3000/api/store", form.value);
-  console.log(data);
+  try {
+    const { data } = await axios.post("store", form.value);
+    console.log(data);
+    form.value = { product: null, qty: 0, price: 0 }; // Reset form
+    alert("Product inserted successfully!");
+  } catch (error) {
+    console.error("Error inserting product:", error.response?.data || error.message);
+    alert("Error inserting product:", error.response);
+  }
 };
 </script>

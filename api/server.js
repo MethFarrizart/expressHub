@@ -5,14 +5,21 @@ import cors from "cors";
 import productRoutes from "./routes/productRoute.js";
 import categoryRoutes from "./routes/categoryRoute.js";
 
-dotenv.config();
-
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 8080;
+
+dotenv.config();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+// app.use(
+//   cors({
+//     origin: "http://localhost:3000", // Allow requests from your frontend origin
+//     methods: ["GET", "POST", "PUT", "DELETE"], // Specify allowed HTTP methods
+//     credentials: true, // Allow cookies and authentication
+//   })
+// );
 
 // const uri =
 //   "mongodb+srv://farrizartmeth:XD8w1bBiIviLCoJo@cluster0.0wjda.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
@@ -53,7 +60,7 @@ app.listen(PORT, () => {
 });
 
 // use route
-app.use("/api", productRoutes);
+app.use("/api/", productRoutes);
 app.use("/api", categoryRoutes);
 
-export default app;
+// export default app;
