@@ -1,35 +1,23 @@
 <template>
-  <!-- <NuxtLayout>
+  <NuxtLayout>
     <NuxtPage />
-  </NuxtLayout> -->
+  </NuxtLayout>
 
-  <div class="w-full max-w-xs">
+  <!-- <div class="w-full">
     <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
       <div class="mb-4">
         <label class="block text-gray-700 text-sm font-bold mb-2"> Product </label>
-        <input
-          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-          type="text"
-          v-model="form.product"
-        />
+        <input class="inputBox" type="text" v-model="form.name" />
       </div>
 
       <div class="mb-4">
         <label class="block text-gray-700 text-sm font-bold mb-2"> qty </label>
-        <input
-          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-          type="number"
-          v-model="form.qty"
-        />
+        <input class="inputBox" type="number" v-model="form.qty" />
       </div>
 
       <div class="mb-4">
         <label class="block text-gray-700 text-sm font-bold mb-2"> price </label>
-        <input
-          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-          type="number"
-          v-model="form.price"
-        />
+        <input class="inputBox" type="number" v-model="form.price" />
       </div>
 
       <div class="flex items-center justify-between">
@@ -43,29 +31,62 @@
       </div>
     </form>
   </div>
+
+  <div v-for="(item, index) in items" :key="index">
+    <div>
+      <div>{{ item.name }}</div>
+      <div>{{ item.qty }}</div>
+      <div>{{ item.price }}</div>
+    </div>
+    <br />
+  </div> -->
 </template>
 
 <script setup>
-import { ref } from "vue";
-import axios from "axios";
+// import { ref, onMounted } from "vue";
+// import axios from "axios";
 
-const config = useRuntimeConfig();
+// onMounted(() => {
+//   fetchItems();
+// });
 
-const form = ref({
-  product: null,
-  qty: 0,
-  price: 0,
-});
+// const form = ref({
+//   name: null,
+//   qty: 0,
+//   price: 0,
+// });
 
-const insertProduct = async () => {
-  try {
-    const { data } = await axios.post("store", form.value);
-    console.log(data);
-    form.value = { product: null, qty: 0, price: 0 }; // Reset form
-    alert("Product inserted successfully!");
-  } catch (error) {
-    console.error("Error inserting product:", error.response?.data || error.message);
-    alert("Error inserting product:", error.response);
-  }
-};
+// const items = ref([]);
+
+// const insertProduct = async () => {
+//   try {
+//     const { data } = await $fetch("/api/store", {
+//       method: "POST",
+//       body: form.value,
+//     });
+
+//     // push array to items to add new item
+//     items.value.push({
+//       name: form.value.name,
+//       qty: form.value.qty,
+//       price: form.value.price,
+//     });
+
+//     resetData();
+
+//     console.log(data);
+//   } catch (error) {
+//     console.error("Error inserting product:", error.response?.data || error.message);
+//     alert("Error inserting product:", error.response);
+//   }
+// };
+
+// const fetchItems = async () => {
+//   const data = await $fetch("/api/get");
+//   items.value = data.data;
+// };
+
+// const resetData = async () => {
+//   form.value = { product: null, qty: 0, price: 0 }; // Reset form
+// };
 </script>

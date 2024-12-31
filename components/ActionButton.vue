@@ -113,24 +113,24 @@ const dropdown = ref("");
 const props = defineProps({
   updateAction: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   deleteAction: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   showAction: {
     type: Boolean,
-    default: true,
+    default: false,
   },
   confirmAction: {
     type: Boolean,
-    default: true,
+    default: false,
   },
 
   recoverAction: {
     type: Boolean,
-    default: true,
+    default: false,
   },
 });
 

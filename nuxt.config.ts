@@ -107,12 +107,12 @@ export default defineNuxtConfig({
   //   },
   // },
 
-  runtimeConfig: {
-    public: {
-      API_URL: process.env.API_URL,
-      // BASE_URL: process.env.BASE_URL,
-    },
-  },
+  // runtimeConfig: {
+  //   public: {
+  //     API_URL: process.env.API_URL,
+  //     // BASE_URL: process.env.BASE_URL,
+  //   },
+  // },
 
   plugins: [
     "~/plugins/sweetalert.ts",
@@ -128,5 +128,11 @@ export default defineNuxtConfig({
 
   build: {
     transpile: ["bootstrap-vue-3", "tailwindcss"],
+  },
+
+  nitro: {
+    devProxy: {
+      "/api/": { target: "http://localhost:5000/api", changeOrigin: true },
+    },
   },
 });
