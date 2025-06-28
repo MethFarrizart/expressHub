@@ -3,49 +3,98 @@
     <NuxtPage />
   </NuxtLayout>
 
-  <!-- <div class="font-bold text-9xl mt-10">fagg</div>
+  <!-- <div class="w-full">
+    <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2"> Product </label>
+        <input class="inputBox" type="text" v-model="form.name" />
+      </div>
 
-  <table class="border-collapse border-2 border-green-500 w-full mt-14">
-    <thead>
-      <tr>
-        <th class="border-[4px] border-green-500">ម្តងទៀត</th>
-        <th class="border-2 border-green-500 border-opacity-50">City</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="border-2 border-green-500">Indiana</td>
-        <td class="border-2 border-green-500">Indianapolis</td>
-      </tr>
-      <tr>
-        <td class="border-2 border-green-500">Ohio</td>
-        <td class="border-2 border-green-500">Columbus</td>
-      </tr>
-      <tr>
-        <td class="border-2 border-green-500">Michigan</td>
-        <td class="border-2 border-green-500">Detroit</td>
-      </tr>
-    </tbody>
-  </table> -->
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2"> qty </label>
+        <input class="inputBox" type="number" v-model="form.qty" />
+      </div>
 
-  <!-- use square bracket [] to customize style if you don't need to style from global extend -->
-  <!-- <div class="text-primary mt-[30px] text-[150px] text-opacity-55">aaa</div>
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2"> price </label>
+        <input class="inputBox" type="number" v-model="form.price" />
+      </div>
 
-  <div class="text-1xl text-secondary text-center bg-[#00826c] w-[70%] bg-opacity-70">
-    fafgge
+      <div class="flex items-center justify-between">
+        <button
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+          type="button"
+          @click="insertProduct"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
   </div>
 
-  <div
-    class="mt-xl tracking-tight bg-gradient-to-r from-cyan-400 to-blue-600 w-[60%] p-[40px] text-white"
-  >
-    Apply gradient from direction you want
+  <div v-for="(item, index) in items" :key="index">
+    <div>
+      <div>{{ item.name }}</div>
+      <div>{{ item.qty }}</div>
+      <div>{{ item.price }}</div>
+    </div>
+    <br />
   </div> -->
 
-  <!-- <div class="size-16 bg-blue-600 hover:bg-red-600">size-16</div>
-  <div class="size-20 bg-blue-600">size-20</div>
-  <div class="size-24 bg-blue-600">size-24</div>
-  <div class="size-32 bg-blue-600">size-32</div>
-  <div class="size-40 bg-blue-600">size-40</div> -->
+  <div>{{ counterStore.count }} {{ counterStore.testCount }}</div>
+  <div>
+    <button @click="counterStore.increment(counterStore.count)">Increment</button>
+  </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { useCounter } from "~/store/counter";
+const counterStore = useCounter();
+
+// import { ref, onMounted } from "vue";
+// import axios from "axios";
+
+// onMounted(() => {
+//   fetchItems();
+// });
+
+// const form = ref({
+//   name: null,
+//   qty: 0,
+//   price: 0,
+// });
+
+// const items = ref([]);
+
+// const insertProduct = async () => {
+//   try {
+//     const { data } = await $fetch("/api/store", {
+//       method: "POST",
+//       body: form.value,
+//     });
+
+//     // push array to items to add new item
+//     items.value.push({
+//       name: form.value.name,
+//       qty: form.value.qty,
+//       price: form.value.price,
+//     });
+
+//     resetData();
+
+//     console.log(data);
+//   } catch (error) {
+//     console.error("Error inserting product:", error.response?.data || error.message);
+//     alert("Error inserting product:", error.response);
+//   }
+// };
+
+// const fetchItems = async () => {
+//   const data = await $fetch("/api/get");
+//   items.value = data.data;
+// };
+
+// const resetData = async () => {
+//   form.value = { product: null, qty: 0, price: 0 }; // Reset form
+// };
+</script>

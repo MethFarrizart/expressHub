@@ -57,7 +57,13 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/i18n", "@nuxt/icon", "nuxt-mongoose"],
+  modules: [
+    "@pinia/nuxt",
+    "@nuxt/image",
+    "@nuxtjs/i18n",
+    "@nuxt/icon",
+    "nuxt-mongoose",
+  ],
 
   image: {},
 
@@ -91,21 +97,29 @@ export default defineNuxtConfig({
     },
   },
 
-  runtimeConfig: {
-    public: {
-      API_URL: process.env.BASE_URL,
-      baseURL: process.env.API_URL,
-      headers: {
-        "Content-Type": "application/json",
-      },
-    },
-  },
+  // runtimeConfig: {
+  //   public: {
+  //     API_URL: process.env.BASE_URL,
+  //     baseURL: process.env.API_URL,
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   },
+  // },
+
+  // runtimeConfig: {
+  //   public: {
+  //     API_URL: process.env.API_URL,
+  //     // BASE_URL: process.env.BASE_URL,
+  //   },
+  // },
 
   plugins: [
     "~/plugins/sweetalert.ts",
     // "~/plugins/bootstrapVue.ts",
     "~/plugins/formWizard.ts",
-    "~/plugins/inertia.client.ts",
+    // "~/plugins/inertia.client.ts",
+    "~/plugins/axios.js",
   ],
 
   pinia: {
@@ -114,5 +128,11 @@ export default defineNuxtConfig({
 
   build: {
     transpile: ["bootstrap-vue-3", "tailwindcss"],
+  },
+
+  nitro: {
+    devProxy: {
+      "/api/": { target: "http://localhost:5000/api", changeOrigin: true },
+    },
   },
 });
