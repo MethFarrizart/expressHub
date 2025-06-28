@@ -344,63 +344,63 @@
               <div class="flex items-center justify-center mt-5">
                 <!-- Previous Button -->
 
-                <button
+                <!-- <button
                   @click="goToNumberFirstPage(props.pagination.current_page)"
                   :disabled="currentPage === 1"
                   class="pagination text-[10px]"
                 >
                   <Icon name="bi-chevron-bar-left"></Icon>
-                </button>
+                </button> -->
 
-                <button
+                <!-- <button
                   @click="goToPage(currentPage - 1)"
                   :disabled="currentPage === 1"
                   class="pagination text-[10px]"
                 >
                   <Icon name="bi-chevron-left"></Icon>
-                </button>
+                </button> -->
 
                 <!-- Page Numbers -->
                 <div class="flex gap-2">
                   <!-- Page 1 -->
-                  <button
+                  <!-- <button
                     v-if="shouldShowPage(props.pagination.current_page)"
                     @click="goToPage(props.pagination.current_page)"
                     :class="getButtonClasses(props.pagination.current_page)"
                   >
                     {{ props.pagination.current_page }}
-                  </button>
+                  </button> -->
 
                   <!-- Ellipses before the first visible range -->
-                  <span v-if="startRange > 2" class="px-3 select-none"> ... </span>
+                  <!-- <span v-if="startRange > 2" class="px-3 select-none"> ... </span> -->
 
                   <!-- Pages in the visible range -->
-                  <button
+                  <!-- <button
                     v-for="page in visiblePages"
                     :key="page"
                     @click="goToPage(page)"
                     :class="getButtonClasses(page)"
                   >
                     {{ page }}
-                  </button>
+                  </button> -->
 
                   <!-- Ellipses after the last visible range -->
-                  <span v-if="endRange < totalPages - 1" class="px-3 select-none">
+                  <!-- <span v-if="endRange < totalPages - 1" class="px-3 select-none">
                     ...
-                  </span>
+                  </span> -->
 
                   <!-- Last Page -->
-                  <button
+                  <!-- <button
                     v-if="shouldShowPage(totalPages)"
                     @click="goToPage(totalPages)"
                     :class="getButtonClasses(totalPages)"
                   >
                     {{ totalPages }}
-                  </button>
+                  </button> -->
                 </div>
 
                 <!-- Next Button -->
-                <button
+                <!-- <button
                   @click="goToPage(currentPage + 1)"
                   :disabled="currentPage === totalPages"
                   class="pagination text-[10px]"
@@ -414,35 +414,8 @@
                   class="pagination text-[10px]"
                 >
                   <Icon name="bi-chevron-bar-right"></Icon>
-                </button>
+                </button> -->
               </div>
-
-              <!-- <b-col cols="10">
-                <div class="overflow-auto">
-                  <b-pagination
-                    align="center"
-                    v-model="props.pagination.current_page"
-                    :total-rows="props.pagination.total_rows"
-                    :per-page="props.pagination.per_page"
-                    pills
-                    size="sm"
-                    @input="emit('clickPagination')"
-                  >
-                    <template #first-text>
-                      <Icon name="bi-chevron-bar-left"></Icon>
-                    </template>
-                    <template #prev-text>
-                      <Icon name="bi-chevron-left"></Icon>
-                    </template>
-                    <template #next-text>
-                      <Icon name="bi-chevron-right"></Icon>
-                    </template>
-                    <template #last-text>
-                      <Icon name="bi-chevron-bar-right"></Icon>
-                    </template>
-                  </b-pagination>
-                </div>
-              </b-col> -->
             </div>
           </div>
         </div>
@@ -451,254 +424,29 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { Props, Emits } from "~/interfaceExport/type";
 import { ref, computed, watch, defineProps, defineEmits } from "vue";
 const { t } = useI18n();
 
-const props = defineProps({
-  pagination: {
-    type: Object,
-    default: () => ({}),
-  },
+// const props = withDefaults(defineProps<Props>(), {
+//   isSetprintPDF: false,
+//   setButtonAddItem: false,
+//   refreshButton: false,
+//   setFilterCollapse: false,
+//   setButtonAction: false,
+//   setSearchBox: false,
+//   setFilterButton: false,
+// });
 
-  green: {
-    type: String,
-    default: "#00826c",
-  },
+const props = defineProps<Props>();
+const emit = defineEmits<Emits>();
 
-  iconName: {
-    type: String,
-    default: "",
-  },
+const setFilterCollapseIcon = ref<Boolean>(false);
 
-  filter: {
-    type: Object,
-    default: {},
-  },
-
-  title: {
-    type: String,
-    default: "",
-  },
-
-  isSetprintPDF: {
-    type: Boolean,
-    default: false,
-  },
-
-  setButtonAddItem: {
-    type: Boolean,
-    default: false,
-  },
-  refreshButton: {
-    type: Boolean,
-    default: false,
-  },
-  setFilterCollapse: {
-    type: Boolean,
-    default: false,
-  },
-
-  tableHeader: {
-    type: Array,
-    default: () => [],
-  },
-  tableData: {
-    type: Array,
-    default: [],
-  },
-
-  enableSort: {
-    type: Boolean,
-    default: false,
-  },
-
-  class: {
-    type: String,
-    default: "",
-  },
-
-  sortBy: {
-    type: String,
-    default: null,
-  },
-  sortType: {
-    type: String,
-    default: null,
-  },
-  setButtonAction: {
-    type: Boolean,
-    default: false,
-  },
-  setSearchBox: {
-    type: Boolean,
-    default: false,
-  },
-
-  setFilterButton: {
-    type: Boolean,
-    default: false,
-  },
-});
-
-const currentPage = ref(props.pagination.current_page); // Current page
-const totalPages = ref(props.pagination.per_page); // Total number of pages
-
-const setFilterCollapseIcon = ref(false);
-const pageOptions = ref([10, 20, 30, 40, 50, 100]);
-const sortByLabel = ref(null);
-
-const paginationValue = ref(false);
-const sortableValue = ref(false);
-const sortTypeValue = ref(false);
-
-const refPaginations = ref(null);
-const refSortBy = ref(null);
-const refSortType = ref(null);
-
-onMounted(() => {
-  sortByLabel.value = props.sortBy ? JSON.stringify(t(props.sortBy)) : "";
-  document.addEventListener("click", handleClick);
-});
-
-// Determines the visible page range (window size = 5)
-const visiblePages = computed(() => {
-  const range = [];
-  const windowSize = 3;
-  const start = Math.max(2, currentPage.value - Math.floor(windowSize / 2));
-  const end = Math.min(totalPages.value - 1, start + windowSize - 1);
-
-  for (let i = start; i <= end; i++) {
-    range.push(i);
-  }
-
-  return range;
-});
-
-// Start and end of visible range for ellipses
-const startRange = computed(() => visiblePages.value[0]);
-const endRange = computed(() => visiblePages.value[visiblePages.value.length - 1]);
-
-const sortByOptions = computed(() => {
-  return props.tableHeader.filter((arr) => arr.sortable == true);
-});
-
-watch(
-  () => props.setButtonAction,
-  (val) => {
-    if (val) {
-      props.tableHeader.unshift({
-        label: t("action"),
-        key: "action",
-        sortable: false,
-      });
-    } else {
-      const indexActionHeader = props.tableHeader.findIndex(
-        (item) => item.key === "action"
-      );
-      if (indexActionHeader > -1) {
-        props.tableHeader.splice(indexActionHeader, 1);
-      }
-    }
-  },
-  { immediate: true, deep: true }
-);
-
-const emit = defineEmits([
-  "addItem",
-  "refreshPage",
-  "filterSearch",
-  "clickPagination",
-  "showRowsByPage",
-  "getDataByFilter",
-  "update:sortBy",
-  "update:sortType",
-  "sortChange",
-  "printPDF",
-]);
-
-const handleClick = (event) => {
-  if (refPaginations.value && !refPaginations.value.contains(event.target)) {
-    paginationValue.value = false;
-  }
-
-  if (refSortBy.value && !refSortBy.value.contains(event.target)) {
-    sortableValue.value = false;
-  }
-
-  if (refSortType.value && !refSortType.value.contains(event.target)) {
-    sortTypeValue.value = false;
-  }
-};
-
-const handleDropItemClick = () => {
-  paginationValue.value = false;
-  sortableValue.value = false;
-  sortTypeValue.value = false;
-};
-
-// Utility to check if a page should always show
-const shouldShowPage = (page) =>
-  page === 1 || page === totalPages.value || visiblePages.value.includes(page);
-
-// Navigate to a specific page
-const goToPage = (page) => {
-  if (page >= 1 && page <= totalPages.value) {
-    currentPage.value = page;
-  }
-};
-
-// Dynamic classes for buttons
-const getButtonClasses = (page) => {
-  return [
-    "pagination",
-    page === currentPage.value
-      ? "bg-blue-500 text-white border-blue-500"
-      : "bg-white text-gray-700 border-gray-300",
-  ];
-};
-
-const goToNumberFirstPage = (current_page) => {
-  return [
-    "pagination",
-    current_page
-      ? "bg-blue-500 text-white border-blue-500"
-      : "bg-white text-gray-700 border-gray-300",
-  ];
-};
-
-const toggleSortable = () => {
-  sortableValue.value = !sortableValue.value;
-};
-
-const toggleSortType = () => {
-  sortTypeValue.value = !sortTypeValue.value;
-};
-
+// methods
 const toggleFilterCollapse = () => {
   setFilterCollapseIcon.value = !setFilterCollapseIcon.value;
-};
-
-const togglePagination = () => {
-  paginationValue.value = !paginationValue.value;
-};
-
-const clickSortByOption = (key, label) => {
-  sortByLabel.value = label;
-  emit("update:sortBy", key);
-  emit("sortChange");
-};
-
-const clickChangeSortType = (type) => {
-  emit("update:sortType", type);
-  emit("sortChange");
-};
-
-const resetFilterSort = () => {
-  sortByLabel.value = "";
-  emit("update:sortBy", null);
-  emit("update:sortType", "desc");
-  emit("sortChange");
 };
 </script>
 
