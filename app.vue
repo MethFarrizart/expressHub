@@ -41,15 +41,19 @@
     <br />
   </div> -->
 
-  <div>{{ counterStore.count }} {{ counterStore.testCount }}</div>
+  <!-- <div>{{ counterStore.count }} {{ counterStore.testCount }}</div>
   <div>
     <button @click="counterStore.increment(counterStore.count)">Increment</button>
-  </div>
+  </div> -->
 </template>
 
-<script setup>
-import { useCounter } from "~/store/counter";
-const counterStore = useCounter();
+<script setup lang="ts">
+// import { useCounter } from "~/store/counter";
+// const counterStore = useCounter();
+
+// const test = (): number => {
+//   return 24;
+// };
 
 // import { ref, onMounted } from "vue";
 // import axios from "axios";

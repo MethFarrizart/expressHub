@@ -328,7 +328,12 @@
                       v-for="header in props.tableHeader"
                       :key="header.key"
                       :name="`cell(${header.key})`"
-                      v-bind="{ ...header, item }"
+                      v-bind="{
+                        item,
+                        label: header.label,
+                        sortable: header.sortable,
+                        class: header.class,
+                      }"
                     >
                       <td :class="[header.class]">
                         {{ item[header.key] }}
@@ -425,28 +430,77 @@
 </template>
 
 <script setup lang="ts">
-import type { Props, Emits } from "~/interfaceExport/type";
+import type { PropType } from "vue";
+import type { Props, Emits, Book } from "~/interfaceExport/type";
 import { ref, computed, watch, defineProps, defineEmits } from "vue";
 const { t } = useI18n();
 
 // const props = withDefaults(defineProps<Props>(), {
-//   isSetprintPDF: false,
-//   setButtonAddItem: false,
-//   refreshButton: false,
-//   setFilterCollapse: false,
-//   setButtonAction: false,
-//   setSearchBox: false,
-//   setFilterButton: false,
+//   pagination.current_page: number
 // });
 
 const props = defineProps<Props>();
 const emit = defineEmits<Emits>();
 
-const setFilterCollapseIcon = ref<Boolean>(false);
+
+// data
+const setFilterCollapseIcon = ref<boolean>(false);
+const paginationValue = ref<boolean>(false);
+const sortableValue = ref<boolean>(false);
+const sortTypeValue = ref<boolean>(false);
+const sortByLabel = ref<string | null>(null);
+const currentPage = ref<number>(props.pagination.current_page);
+const totalPages = ref<number>(props.pagination.per_page);
+
+const pageOptions = ref<[10, 20, 30, 40, 50, 100]>
+
+
+// computed
+const sortByOptions = computed(() => {
+  return props.tableHeader.filter((arr) => arr.sortable == true);
+});
 
 // methods
 const toggleFilterCollapse = () => {
   setFilterCollapseIcon.value = !setFilterCollapseIcon.value;
+};
+
+const togglePagination = () => {
+  paginationValue.value = !paginationValue.value;
+};
+
+const toggleSortable = () => {
+  sortableValue.value = !sortableValue.value;
+};
+
+const toggleSortType = () => {
+  sortTypeValue.value = !sortTypeValue.value;
+};
+
+const clickSortByOption = (key: string, label: string) => {
+  sortByLabel.value = label;
+  emit("update:sortBy", key);
+  emit("sortChange");
+};
+
+const clickChangeSortType = (type: string) => {
+  emit("update:sortType", type);
+  emit("sortChange");
+};
+
+
+const handleDropItemClick = () => {
+  paginationValue.value = false;
+  sortableValue.value = false;
+  sortTypeValue.value = false;
+};
+
+
+const resetFilterSort = () => {
+  sortByLabel.value = "";
+  emit("update:sortBy", null);
+  emit("update:sortType", "desc");
+  emit("sortChange");
 };
 </script>
 
