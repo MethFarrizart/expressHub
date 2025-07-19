@@ -21,12 +21,12 @@
     @clickPagination="get()"
     @getDataByFilter="get()"
   >
-    <template #cell(gender)="row">
-      <div class="text-red font-bold">{{ row.item.gender }}</div>
+    <template #cell(name)="row">
+      <div class="text-red font-bold">{{ row.item.name }}</div>
     </template>
 
-    <template #cell(seller_name)="row">
-      <div class="text-red font-bold">{{ row.item.seller_name }}</div>
+    <template #cell(price)="row">
+      <div class="text-red font-bold">{{ row.item.price }}</div>
     </template>
 
     <template #cell(action)="row">
@@ -51,7 +51,14 @@ const { t } = useI18n();
 
 const sortType = ref<string>("desc");
 const sortBy = ref<string | null>(null);
-const items = ref<any[]>([]);
+const items = ref<any[]>([
+  {
+    id: 1,
+    name: "fEF3",
+    qty: 10,
+    price: 10,
+  },
+]);
 const modalType = ref<number>(0);
 
 const pagination = ref<Pagination>({
@@ -110,13 +117,13 @@ const resetAll = () => {
 };
 
 const searchFilter = (query: string) => {
-  // clearTimeout(typingTimer);
-  // if (query !== null) {
-  //   typingTimer = setTimeout(() => {
-  //     filter.value.search = query.trim();
-  //     get();
-  //   }, doneTypingInterval);
-  // }
+  clearTimeout(typingTimer);
+  if (query !== null) {
+    typingTimer = setTimeout(() => {
+      filter.value.search = query.trim();
+      get();
+    }, doneTypingInterval);
+  }
 };
 
 const onDeleteItem = async (item: object) => {};

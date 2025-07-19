@@ -13,24 +13,24 @@ export interface Props {
         search: string;
       };
   title: string;
-  isSetprintPDF: false;
-  setButtonAddItem: false;
-  refreshButton: false;
-  setFilterCollapse: false;
+  isSetprintPDF: boolean;
+  setButtonAddItem: boolean;
+  refreshButton: boolean;
+  setFilterCollapse: boolean;
   tableHeader: {
     key: string;
     label: string;
-    sortable: true | false;
+    sortable: true | boolean;
     class: string;
   }[];
   tableData: any[];
-  enableSort: false;
+  enableSort: boolean;
   class: string;
   sortBy: string;
   sortType: string;
-  setButtonAction: false;
-  setSearchBox: false;
-  setFilterButton: false;
+  setButtonAction: boolean;
+  setSearchBox: boolean;
+  setFilterButton: boolean;
 }
 
 export interface Emits {
@@ -40,7 +40,7 @@ export interface Emits {
   (event: "clickPagination"): void;
   (event: "showRowsByPage", page: number): void;
   (event: "getDataByFilter"): void;
-  (event: "update:sortBy", key: string | null): void;
+  (event: "update:sortBy", key: string): void;
   (event: "update:sortType", sort: string): void;
   (event: "sortChange"): void;
   (event: "printPDF"): void;

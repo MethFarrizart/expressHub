@@ -324,103 +324,14 @@
                     :key="item.id"
                     class="hover:bg-gray-200 border"
                   >
-                    <slot
-                      v-for="header in props.tableHeader"
-                      :key="header.key"
-                      :name="`cell(${header.key})`"
-                      v-bind="{
-                        item,
-                        label: header.label,
-                        sortable: header.sortable,
-                        class: header.class,
-                      }"
-                    >
-                      <td :class="[header.class]">
+                    <td v-for="header in props.tableHeader" :class="header.class">
+                      <slot :name="`cell(${header.key})`" v-bind="{ ...header, item }">
                         {{ item[header.key] }}
-                      </td>
-                    </slot>
+                      </slot>
+                    </td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-
-            <!-- pagination -->
-            <div class="row">
-              <div class="flex items-center justify-center mt-5">
-                <!-- Previous Button -->
-
-                <!-- <button
-                  @click="goToNumberFirstPage(props.pagination.current_page)"
-                  :disabled="currentPage === 1"
-                  class="pagination text-[10px]"
-                >
-                  <Icon name="bi-chevron-bar-left"></Icon>
-                </button> -->
-
-                <!-- <button
-                  @click="goToPage(currentPage - 1)"
-                  :disabled="currentPage === 1"
-                  class="pagination text-[10px]"
-                >
-                  <Icon name="bi-chevron-left"></Icon>
-                </button> -->
-
-                <!-- Page Numbers -->
-                <div class="flex gap-2">
-                  <!-- Page 1 -->
-                  <!-- <button
-                    v-if="shouldShowPage(props.pagination.current_page)"
-                    @click="goToPage(props.pagination.current_page)"
-                    :class="getButtonClasses(props.pagination.current_page)"
-                  >
-                    {{ props.pagination.current_page }}
-                  </button> -->
-
-                  <!-- Ellipses before the first visible range -->
-                  <!-- <span v-if="startRange > 2" class="px-3 select-none"> ... </span> -->
-
-                  <!-- Pages in the visible range -->
-                  <!-- <button
-                    v-for="page in visiblePages"
-                    :key="page"
-                    @click="goToPage(page)"
-                    :class="getButtonClasses(page)"
-                  >
-                    {{ page }}
-                  </button> -->
-
-                  <!-- Ellipses after the last visible range -->
-                  <!-- <span v-if="endRange < totalPages - 1" class="px-3 select-none">
-                    ...
-                  </span> -->
-
-                  <!-- Last Page -->
-                  <!-- <button
-                    v-if="shouldShowPage(totalPages)"
-                    @click="goToPage(totalPages)"
-                    :class="getButtonClasses(totalPages)"
-                  >
-                    {{ totalPages }}
-                  </button> -->
-                </div>
-
-                <!-- Next Button -->
-                <!-- <button
-                  @click="goToPage(currentPage + 1)"
-                  :disabled="currentPage === totalPages"
-                  class="pagination text-[10px]"
-                >
-                  <Icon name="bi-chevron-right"></Icon>
-                </button>
-
-                <button
-                  @click="goToPage(currentPage + 1)"
-                  :disabled="currentPage === totalPages"
-                  class="pagination text-[10px]"
-                >
-                  <Icon name="bi-chevron-bar-right"></Icon>
-                </button> -->
-              </div>
             </div>
           </div>
         </div>
@@ -431,15 +342,22 @@
 
 <script setup lang="ts">
 import type { PropType } from "vue";
-import type { Props, Emits, Book } from "~/interfaceExport/type";
+import type { Props, Emits } from "~/interfaceExport/type";
 import { ref, computed, watch, defineProps, defineEmits } from "vue";
 const { t } = useI18n();
 
-// const props = withDefaults(defineProps<Props>(), {
-//   pagination.current_page: number
-// });
+const props = withDefaults(defineProps<Props>(), {
+  isSetprintPDF: false,
+  setButtonAddItem: false,
+  refreshButton: false,
+  setFilterCollapse: false,
+  enableSort: false,
+  setButtonAction: false,
+  setSearchBox: false,
+  setFilterButton: false
+});
 
-const props = defineProps<Props>();
+// const props = defineProps<Props>();
 const emit = defineEmits<Emits>();
 
 
