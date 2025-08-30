@@ -83,7 +83,7 @@ const headers = reactive([
     key: "name",
     label: t("name"),
     sortable: true,
-    class: "center",
+    class: "left",
   },
 
   {

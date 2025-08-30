@@ -312,6 +312,7 @@
                       v-for="header in props.tableHeader"
                       :key="header.key"
                       :class="[header.class]"
+                      class="px-5"
                     >
                       {{ header.label }}
                     </th>
@@ -324,7 +325,11 @@
                     :key="item.id"
                     class="hover:bg-gray-200 border"
                   >
-                    <td v-for="header in props.tableHeader" :class="header.class">
+                    <td
+                      v-for="header in props.tableHeader"
+                      :class="header.class"
+                      class="px-5"
+                    >
                       <slot :name="`cell(${header.key})`" v-bind="{ ...header, item }">
                         {{ item[header.key] }}
                       </slot>

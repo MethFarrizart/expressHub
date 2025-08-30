@@ -35,6 +35,7 @@
     "nuxt": "^3.13.2",
     "nuxt-i18n": "^6.28.1",
     "nuxt-mongoose": "^1.0.6",
+    "ofetch": "^1.4.1",
     "sass": "^1.80.5",
     "sweetalert2": "^11.14.4",
     "vue-router": "latest",
