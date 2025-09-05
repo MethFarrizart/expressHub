@@ -8,11 +8,12 @@ import categoryRoutes from "./routes/categoryRoute.js";
 
 const app = express();
 const PORT = 5000;
+const allow_site = process.env.ALLOW_SITE.split(",");
 
 dotenv.config();
 
 // Middleware
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: allow_site }));
 app.use(express.json());
 app.use(bodyParser.json());
 
@@ -20,15 +21,11 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 mongoose
-  .connect(process.env.MONGODB_URI, {
-    // useNewUrlParser: true,
-    // useUnifiedTopology: true,
-  })
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.error("Error connecting to MongoDB:", err));
 
 // start server
-
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
