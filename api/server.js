@@ -3,14 +3,15 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
 import bodyParser from "body-parser";
+import os from "os";
 import productRoutes from "./routes/productRoute.js";
 import categoryRoutes from "./routes/categoryRoute.js";
+import authMiddleware from "../middleware/auth.js";
 
+dotenv.config();
 const app = express();
 const PORT = 5000;
 const allow_site = process.env.ALLOW_SITE.split(",");
-
-dotenv.config();
 
 // Middleware
 app.use(cors({ origin: allow_site }));
@@ -20,15 +21,28 @@ app.use(bodyParser.json());
 // Parse URL-encoded bodies
 app.use(bodyParser.urlencoded({ extended: true }));
 
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error("Error connecting to MongoDB:", err));
+// mongoose
+//   .connect(process.env.MONGODB_URI)
+//   .then(() => console.log("MongoDB connected"))
+//   .catch((err) => console.error("Error connecting to MongoDB:", err));
 
 // start server
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running on port ${allow_site}${network()}`);
 });
+
+const { networkInterfaces } = os;
+const nets = networkInterfaces();
+
+function network() {
+  for (const [name, address] of Object.entries(nets)) {
+    for (const net of address) {
+      if (net["family"] == "IPv4" && !net["internal"]) {
+        return net["address"];
+      }
+    }
+  }
+}
 
 // use route
 app.use("/api", productRoutes);
