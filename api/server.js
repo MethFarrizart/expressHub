@@ -6,6 +6,7 @@ import bodyParser from "body-parser";
 import os from "os";
 import productRoutes from "./routes/productRoute.js";
 import categoryRoutes from "./routes/categoryRoute.js";
+import userRoutes from "./routes/userRoute.js"
 import authMiddleware from "../middleware/auth.js";
 
 dotenv.config();
@@ -21,14 +22,14 @@ app.use(bodyParser.json());
 // Parse URL-encoded bodies
 app.use(bodyParser.urlencoded({ extended: true }));
 
-// mongoose
-//   .connect(process.env.MONGODB_URI)
-//   .then(() => console.log("MongoDB connected"))
-//   .catch((err) => console.error("Error connecting to MongoDB:", err));
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.error("Error connecting to MongoDB:", err));
 
 // start server
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${allow_site}${network()}`);
+  console.log(`Server is running on port ${allow_site}${PORT}`);
 });
 
 const { networkInterfaces } = os;
@@ -45,7 +46,9 @@ function network() {
 }
 
 // use route
-app.use("/api", productRoutes);
-app.use("/api", categoryRoutes);
+app.use("/api/product", authMiddleware, productRoutes);
+app.use("/api/category", authMiddleware, categoryRoutes);
+app.use("/api/user", userRoutes)
+
 
 export default app;
