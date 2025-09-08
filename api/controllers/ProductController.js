@@ -1,7 +1,7 @@
 import Product from "../models/Product.js";
 
 export const get = async (req, res) => {
-  const data = await Product.find().sort({ name: -1 });
+  const data = await Product.find().sort({ _id: -1 });
   return res.status(200).json({
     message: "Products fetched successfully",
     data: data,
@@ -25,7 +25,17 @@ export const store = async (req, res) => {
   }
 };
 
-export const update = async (req, res, next) => {};
+export const update = async (req, res, next) => {
+  const { id, ...updates } = req.body;
+  console.log(updates.name);
+  const updatedProduct = await Product.findByIdAndUpdate(id, updates, {
+    new: true,
+    runValidators: true
+  });
+  return res.status(200).json({
+    data: updatedProduct
+  })
+};
 
 export const destroy = async (req, res, next) => {
   try {
@@ -34,6 +44,23 @@ export const destroy = async (req, res, next) => {
       .status(200)
       .json({ message: "All products deleted successfully" });
   } catch (error) {
-    next(error); // or handle error
+    next(error);
   }
 };
+
+
+export const findPrice  = async (req, res) => {
+    // const { price } = req.body
+    // const test = await Product.find({price: {$gt: price}})
+    // console.log(test);
+    // return res.status(200).json({
+    //   data: test
+    // })
+
+    const {name} = req.body
+    const test = await Product.find({name: {$regex: name}})
+    return res.status(200).json({
+      data: test
+    })
+
+}
