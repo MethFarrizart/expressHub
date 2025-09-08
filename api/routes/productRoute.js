@@ -13,6 +13,6 @@ const router = express.Router();
 router.post("/store", store);
 router.post("/update", update);
 router.post("/delete", destroy);
-router.get("/get", get);
+router.post("/get", get);
 
 export default router;

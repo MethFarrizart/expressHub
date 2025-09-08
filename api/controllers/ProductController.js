@@ -27,4 +27,13 @@ export const store = async (req, res) => {
 
 export const update = async (req, res, next) => {};
 
-export const destroy = async (req, res, next) => {};
+export const destroy = async (req, res, next) => {
+  try {
+    await Product.deleteMany({});
+    return res
+      .status(200)
+      .json({ message: "All products deleted successfully" });
+  } catch (error) {
+    next(error); // or handle error
+  }
+};
