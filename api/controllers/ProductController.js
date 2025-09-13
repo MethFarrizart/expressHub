@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import mongoose from "mongoose";
 
 export const get = async (req, res) => {
   const data = await Product.find().sort({ _id: -1 });
@@ -25,16 +26,35 @@ export const store = async (req, res) => {
   }
 };
 
-export const update = async (req, res, next) => {
-  const { id, ...updates } = req.body;
-  console.log(updates.name);
-  const updatedProduct = await Product.findByIdAndUpdate(id, updates, {
-    new: true,
-    runValidators: true
-  });
+export const update = async (req, res) => {
+  const { id, ...update } = req.body;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "Invalid product ID format" });
+  }
+
+  if (update.qty == 0) {
+    return res.status(500).json({ message: "Qty should be > 0" });
+  } else if (update.price == 0) {
+    return res.status(500).json({ message: "Price should be > 0" });
+  }
+
+  if (!update.qty || !update.price) {
+    return res.status(400).json({ message: "Qty and Price Must Required" });
+  }
+
+  const product = await Product.findById(id);
+  if (!product) {
+    return res.status(500).json({ message: "Product Not Found" });
+  }
+
+  Object.assign(product, update);
+
+  await product.save();
+
   return res.status(200).json({
-    data: updatedProduct
-  })
+    data: product,
+  });
 };
 
 export const destroy = async (req, res, next) => {
@@ -48,19 +68,17 @@ export const destroy = async (req, res, next) => {
   }
 };
 
+export const findPrice = async (req, res) => {
+  // const { price } = req.body
+  // const test = await Product.find({price: {$gt: price}})
+  // console.log(test);
+  // return res.status(200).json({
+  //   data: test
+  // })
 
-export const findPrice  = async (req, res) => {
-    // const { price } = req.body
-    // const test = await Product.find({price: {$gt: price}})
-    // console.log(test);
-    // return res.status(200).json({
-    //   data: test
-    // })
-
-    const {name} = req.body
-    const test = await Product.find({name: {$regex: name}})
-    return res.status(200).json({
-      data: test
-    })
-
-}
+  const { name } = req.body;
+  const test = await Product.find({ name: { $regex: name } });
+  return res.status(200).json({
+    data: test,
+  });
+};

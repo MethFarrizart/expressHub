@@ -4,15 +4,17 @@ const productSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   qty: {
     type: Number,
     required: true,
+    min: 0,
   },
   price: {
     type: Number,
     required: true,
+    min: 0,
   },
 });
 

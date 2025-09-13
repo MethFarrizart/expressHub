@@ -12,7 +12,7 @@ import cookieParser from "cookie-parser";
 
 dotenv.config();
 const app = express();
-const PORT = 5000;
+const PORT = 5001;
 const allow_site = process.env.ALLOW_SITE.split(",");
 
 // Middleware
@@ -21,6 +21,12 @@ app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// log route
+app.use((req, res, next) => {
+  console.log(`[${req.method}] ${req.originalUrl}`);
+  next();
+});
 
 // MongoDB connection
 mongoose

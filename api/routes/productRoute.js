@@ -5,7 +5,7 @@ import {
   store,
   update,
   destroy,
-  findPrice
+  findPrice,
 } from "../controllers/ProductController.js";
 
 const router = express.Router();

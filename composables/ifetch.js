@@ -2,7 +2,7 @@ import { ofetch } from "ofetch";
 import Swal from "sweetalert2";
 
 export function ifetch(url, body, responseType = "json") {
-  return ofetch.create({
+  const fetch = ofetch.create({
     baseURL: url,
     body: body,
     responseType: responseType,
@@ -20,16 +20,19 @@ export function ifetch(url, body, responseType = "json") {
       Swal.fire({
         icon: "success",
         title: "success",
-        text: response.statusText,
+        text: response._data.message,
       });
+      return options;
     },
 
     async onResponseError({ request, response, options }) {
       Swal.fire({
         icon: "error",
-        title: response.status,
-        text: response.status,
+        title: "error",
+        text: response._data.message,
       });
     },
   });
+
+  return fetch(url, { method: "POST", body });
 }
